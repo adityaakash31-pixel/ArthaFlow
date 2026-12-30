@@ -179,7 +179,10 @@ function renderStudents(showArchived = false) {
 }
 
 
-/* VIEW STUDENT PROFILE */
+
+/* =====================================
+   COMPLETE STUDENT PROFILE
+===================================== */
 
 function viewStudentProfile(studentId) {
 
@@ -191,18 +194,37 @@ function viewStudentProfile(studentId) {
 
     alert(
         "STUDENT PROFILE\n\n" +
+
         "Name: " + student.name + "\n" +
+
+        "Mobile: " + (student.mobile || "Not Added") + "\n" +
+
         "Class: " + student.className + "\n" +
-        "Fee Type: " + student.feeType + "\n" +
-        "Fee Amount: ₹" + student.feeAmount + "\n" +
+
+        "Subject: " + (student.subject || "Not Added") + "\n" +
+
         "Joining Date: " + student.joiningDate + "\n" +
+
+        "Fee Type: " + student.feeType + "\n" +
+
+        "Fee Amount: ₹" + student.feeAmount + "\n" +
+
+        "Monthly Due Date: " +
+        (
+            student.feeType === "Monthly"
+                ? student.dueDate
+                : "Not Applicable"
+        ) + "\n" +
+
         "Status: " + student.status
     );
 
 }
 
 
-/* EDIT STUDENT */
+/* =====================================
+   EDIT STUDENT DETAILS
+===================================== */
 
 function editStudent(studentId) {
 
@@ -219,6 +241,13 @@ function editStudent(studentId) {
 
     if (newName === null || !newName.trim()) return;
 
+    const newMobile = prompt(
+        "Mobile Number:",
+        student.mobile || ""
+    );
+
+    if (newMobile === null) return;
+
     const newClass = prompt(
         "Student Class:",
         student.className
@@ -226,8 +255,48 @@ function editStudent(studentId) {
 
     if (newClass === null || !newClass.trim()) return;
 
+    const newSubject = prompt(
+        "Subject:",
+        student.subject || ""
+    );
+
+    if (newSubject === null) return;
+
+    const newJoiningDate = prompt(
+        "Joining Date (YYYY-MM-DD):",
+        student.joiningDate
+    );
+
+    if (newJoiningDate === null) return;
+
+    if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(newJoiningDate) ||
+        isNaN(new Date(newJoiningDate).getTime()) ||
+        new Date(newJoiningDate).toISOString().slice(0, 10) !== newJoiningDate
+    ) {
+        alert("Please enter a valid Joining Date.");
+        return;
+    }
+
+    const newFeeType = prompt(
+        "Fee Type: Monthly or Per Class",
+        student.feeType
+    );
+
+    if (newFeeType === null) return;
+
+    const normalizedFeeType = newFeeType.trim().toLowerCase();
+
+    if (
+        normalizedFeeType !== "monthly" &&
+        normalizedFeeType !== "per class"
+    ) {
+        alert("Please enter Monthly or Per Class.");
+        return;
+    }
+
     const newFee = prompt(
-        "Fee Amount:",
+        "Agreed Fee Amount:",
         student.feeAmount
     );
 
@@ -236,23 +305,53 @@ function editStudent(studentId) {
     const feeAmount = Number(newFee);
 
     if (!Number.isFinite(feeAmount) || feeAmount <= 0) {
-
         alert("Please enter a valid fee amount.");
         return;
+    }
+
+    let dueDate = "";
+
+    if (normalizedFeeType === "monthly") {
+
+        const newDueDate = prompt(
+            "Monthly Fee Due Date (1-31):",
+            student.feeType === "Monthly"
+                ? student.dueDate
+                : "10"
+        );
+
+        if (
+            newDueDate === null ||
+            !/^\d{1,2}$/.test(newDueDate) ||
+            Number(newDueDate) < 1 ||
+            Number(newDueDate) > 31
+        ) {
+            alert("Please enter a valid due date (1-31).");
+            return;
+        }
+
+        dueDate = Number(newDueDate);
 
     }
 
     student.name = newName.trim();
-
+    student.mobile = newMobile.trim();
     student.className = newClass.trim();
-
+    student.subject = newSubject.trim();
+    student.joiningDate = newJoiningDate;
+    student.feeType =
+        normalizedFeeType === "monthly"
+            ? "Monthly"
+            : "Per Class";
     student.feeAmount = feeAmount;
+    student.dueDate = dueDate;
 
     saveHomeTuitionStudents();
 
     alert("Student details updated successfully!");
 
 }
+
 
 
 /* =====================================
@@ -407,3 +506,216 @@ archivedStudentsBtn.addEventListener(
 /* INITIALIZE */
 
 loadHomeTuitionStudents();
+
+
+/* =====================================
+   STEP 12 - PAYMENT COLLECTION
+===================================== */
+
+function collectStudentFee() {
+
+    if (homeTuitionStudents.length === 0) {
+        alert("Please add a student first.");
+        return;
+    }
+
+    const activeStudents = homeTuitionStudents.filter(
+        student => student.status === "Active"
+    );
+
+    if (activeStudents.length === 0) {
+        alert("No active students found.");
+        return;
+    }
+
+    const studentOptions = activeStudents.map(
+        (student, index) =>
+            (index + 1) + ". " +
+            student.name + " - " +
+            student.className
+    ).join("\n");
+
+    const choice = prompt(
+        "SELECT STUDENT\n\n" + studentOptions +
+        "\n\nEnter Student Number:"
+    );
+
+    if (choice === null) return;
+
+    const index = Number(choice) - 1;
+
+    if (
+        !Number.isInteger(index) ||
+        index < 0 ||
+        index >= activeStudents.length
+    ) {
+        alert("Invalid student selection.");
+        return;
+    }
+
+    const student = activeStudents[index];
+
+    const amountInput = prompt(
+        "Enter Received Amount (₹):"
+    );
+
+    if (amountInput === null) return;
+
+    const amount = Number(amountInput);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter a valid amount.");
+        return;
+    }
+
+    const today = new Date().toISOString().slice(0, 10);
+
+    const paymentDate = prompt(
+        "Payment Date (YYYY-MM-DD):",
+        today
+    );
+
+    if (paymentDate === null) return;
+
+    if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(paymentDate) ||
+        isNaN(new Date(paymentDate).getTime()) ||
+        new Date(paymentDate).toISOString().slice(0, 10) !== paymentDate
+    ) {
+        alert("Please enter a valid payment date.");
+        return;
+    }
+
+    let feePeriod = "";
+    let classCount = 0;
+
+    if (student.feeType === "Monthly") {
+
+        feePeriod = prompt(
+            "Which month is this payment for?\nExample: December 2026"
+        );
+
+        if (feePeriod === null || !feePeriod.trim()) return;
+
+        feePeriod = feePeriod.trim();
+
+    } else {
+
+        const classes = prompt(
+            "How many classes does this payment cover?"
+        );
+
+        if (classes === null) return;
+
+        classCount = Number(classes);
+
+        if (
+            !Number.isInteger(classCount) ||
+            classCount <= 0
+        ) {
+            alert("Enter a valid number of classes.");
+            return;
+        }
+
+    }
+
+    const paymentMode = prompt(
+        "Payment Mode: Cash / UPI / Bank",
+        "Cash"
+    );
+
+    if (!paymentMode || !paymentMode.trim()) return;
+
+    const remarks = prompt("Remarks (Optional):") || "";
+
+    if (!Array.isArray(student.payments)) {
+        student.payments = [];
+    }
+
+    student.payments.push({
+
+        id: Date.now(),
+
+        amount: amount,
+
+        paymentDate: paymentDate,
+
+        feePeriod: feePeriod,
+
+        classCount: classCount,
+
+        paymentMode: paymentMode.trim(),
+
+        remarks: remarks.trim(),
+
+        createdAt: new Date().toISOString()
+
+    });
+
+    saveHomeTuitionStudents();
+
+    alert("Payment recorded successfully!");
+
+}
+
+
+/* =====================================
+   PAYMENT BUTTON EVENT
+===================================== */
+
+const collectFeeButton =
+    document.getElementById("collectFeeBtn");
+
+if (collectFeeButton) {
+
+    collectFeeButton.addEventListener(
+        "click",
+        collectStudentFee
+    );
+
+}
+
+
+/* =====================================
+   UPDATE RECEIVED AMOUNT
+===================================== */
+
+function updateStudentDashboard() {
+
+    const active = homeTuitionStudents.filter(
+        student => student.status === "Active"
+    );
+
+    const received = homeTuitionStudents.reduce(
+        (total, student) => {
+
+            const payments = Array.isArray(student.payments)
+                ? student.payments
+                : [];
+
+            return total + payments.reduce(
+                (sum, payment) =>
+                    sum + Number(payment.amount || 0),
+                0
+            );
+
+        },
+        0
+    );
+
+    totalStudents.textContent =
+        homeTuitionStudents.length;
+
+    activeStudents.textContent =
+        active.length;
+
+    const receivedElement =
+        document.getElementById("totalReceived");
+
+    if (receivedElement) {
+        receivedElement.textContent =
+            "₹" + received.toLocaleString("en-IN");
+    }
+
+}
+
