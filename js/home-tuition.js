@@ -676,8 +676,72 @@ if (collectFeeButton) {
 }
 
 
+
 /* =====================================
-   UPDATE RECEIVED AMOUNT
+   STEP 14.4 - PAYMENT ADJUSTMENT
+   OLDEST FIRST
+===================================== */
+
+function calculatePerClassBalance(student) {
+
+    const records = Array.isArray(student.classRecords)
+        ? [...student.classRecords]
+        : [];
+
+    const payments = Array.isArray(student.payments)
+        ? [...student.payments]
+        : [];
+
+    records.sort((a, b) =>
+        new Date(a.classDate) - new Date(b.classDate)
+    );
+
+    payments.sort((a, b) =>
+        new Date(a.paymentDate) - new Date(b.paymentDate)
+    );
+
+    let availablePayment = payments.reduce(
+        (total, payment) =>
+            total + Math.max(0, Number(payment.amount || 0)),
+        0
+    );
+
+    let totalClassFees = 0;
+    let totalAdjusted = 0;
+
+    const adjustedRecords = records.map(record => {
+
+        const fee = Math.max(0, Number(record.fee || 0));
+
+        const paid = Math.min(fee, availablePayment);
+
+        availablePayment -= paid;
+
+        totalClassFees += fee;
+        totalAdjusted += paid;
+
+        return {
+            ...record,
+            paidAmount: paid,
+            pendingAmount: fee - paid
+        };
+
+    });
+
+    return {
+        records: adjustedRecords,
+        totalClasses: records.length,
+        totalClassFees: totalClassFees,
+        totalAdjusted: totalAdjusted,
+        pendingFees: totalClassFees - totalAdjusted,
+        advancePayment: availablePayment
+    };
+
+}
+
+
+/* =====================================
+   UPDATED STUDENT DASHBOARD
 ===================================== */
 
 function updateStudentDashboard() {
@@ -703,6 +767,20 @@ function updateStudentDashboard() {
         0
     );
 
+    const pending = homeTuitionStudents.reduce(
+        (total, student) => {
+
+            if (student.feeType !== "Per Class") {
+                return total;
+            }
+
+            return total +
+                calculatePerClassBalance(student).pendingFees;
+
+        },
+        0
+    );
+
     totalStudents.textContent =
         homeTuitionStudents.length;
 
@@ -712,12 +790,21 @@ function updateStudentDashboard() {
     const receivedElement =
         document.getElementById("totalReceived");
 
+    const pendingElement =
+        document.getElementById("totalPending");
+
     if (receivedElement) {
         receivedElement.textContent =
             "₹" + received.toLocaleString("en-IN");
     }
 
+    if (pendingElement) {
+        pendingElement.textContent =
+            "₹" + pending.toLocaleString("en-IN");
+    }
+
 }
+
 
 /* =====================================
    STEP 13 - PAYMENT HISTORY
