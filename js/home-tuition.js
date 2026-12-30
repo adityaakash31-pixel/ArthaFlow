@@ -996,3 +996,106 @@ if (addClassRecordButton) {
     );
 
 }
+
+/* =====================================
+   STEP 14.3 - CLASS HISTORY
+===================================== */
+
+function showClassHistory() {
+
+    const eligibleStudents = homeTuitionStudents.filter(
+        student =>
+            student.feeType === "Per Class"
+    );
+
+    if (eligibleStudents.length === 0) {
+        alert("No Per Class students found.");
+        return;
+    }
+
+    const studentOptions = eligibleStudents.map(
+        (student, index) =>
+            (index + 1) + ". " + student.name
+    ).join("\n");
+
+    const choice = prompt(
+        "SELECT STUDENT\n\n" +
+        studentOptions +
+        "\n\nEnter Student Number:"
+    );
+
+    if (choice === null) return;
+
+    const index = Number(choice) - 1;
+
+    if (
+        !Number.isInteger(index) ||
+        index < 0 ||
+        index >= eligibleStudents.length
+    ) {
+        alert("Invalid student selection.");
+        return;
+    }
+
+    const student = eligibleStudents[index];
+
+    const records = Array.isArray(student.classRecords)
+        ? student.classRecords
+        : [];
+
+    if (records.length === 0) {
+        alert("No class records found for " + student.name);
+        return;
+    }
+
+    const sortedRecords = [...records].sort(
+        (a, b) =>
+            new Date(b.classDate) - new Date(a.classDate)
+    );
+
+    let totalFees = 0;
+
+    let history = "";
+
+    sortedRecords.forEach((record, i) => {
+
+        const fee = Number(record.fee || 0);
+
+        totalFees += fee;
+
+        history +=
+            "\nClass " + (i + 1) + "\n" +
+            "Date: " + record.classDate + "\n" +
+            "Subject: " + (record.subject || "-") + "\n" +
+            "Fee: ₹" + fee.toLocaleString("en-IN") + "\n" +
+            "Remarks: " + (record.remarks || "-") +
+            "\n----------------------\n";
+
+    });
+
+    alert(
+        "CLASS HISTORY\n\n" +
+        "Student: " + student.name + "\n" +
+        "Class: " + student.className + "\n\n" +
+        history +
+        "\nTOTAL CLASSES: " + records.length +
+        "\nTOTAL CLASS FEES: ₹" +
+        totalFees.toLocaleString("en-IN")
+    );
+
+}
+
+
+/* CLASS HISTORY BUTTON */
+
+const classHistoryButton =
+    document.getElementById("classHistoryBtn");
+
+if (classHistoryButton) {
+
+    classHistoryButton.addEventListener(
+        "click",
+        showClassHistory
+    );
+
+}
