@@ -1085,14 +1085,13 @@ if (addClassRecordButton) {
 }
 
 /* =====================================
-   STEP 14.3 - CLASS HISTORY
+   STEP 14.5 - CLASS HISTORY WITH DUES
 ===================================== */
 
 function showClassHistory() {
 
     const eligibleStudents = homeTuitionStudents.filter(
-        student =>
-            student.feeType === "Per Class"
+        student => student.feeType === "Per Class"
     );
 
     if (eligibleStudents.length === 0) {
@@ -1126,35 +1125,24 @@ function showClassHistory() {
 
     const student = eligibleStudents[index];
 
-    const records = Array.isArray(student.classRecords)
-        ? student.classRecords
-        : [];
+    const balance = calculatePerClassBalance(student);
 
-    if (records.length === 0) {
+    if (balance.records.length === 0) {
         alert("No class records found for " + student.name);
         return;
     }
 
-    const sortedRecords = [...records].sort(
-        (a, b) =>
-            new Date(b.classDate) - new Date(a.classDate)
-    );
-
-    let totalFees = 0;
-
     let history = "";
 
-    sortedRecords.forEach((record, i) => {
-
-        const fee = Number(record.fee || 0);
-
-        totalFees += fee;
+    balance.records.forEach((record, i) => {
 
         history +=
             "\nClass " + (i + 1) + "\n" +
             "Date: " + record.classDate + "\n" +
             "Subject: " + (record.subject || "-") + "\n" +
-            "Fee: ₹" + fee.toLocaleString("en-IN") + "\n" +
+            "Fee: ₹" + record.fee.toLocaleString("en-IN") + "\n" +
+            "Paid: ₹" + record.paidAmount.toLocaleString("en-IN") + "\n" +
+            "Pending: ₹" + record.pendingAmount.toLocaleString("en-IN") + "\n" +
             "Remarks: " + (record.remarks || "-") +
             "\n----------------------\n";
 
@@ -1165,24 +1153,15 @@ function showClassHistory() {
         "Student: " + student.name + "\n" +
         "Class: " + student.className + "\n\n" +
         history +
-        "\nTOTAL CLASSES: " + records.length +
-        "\nTOTAL CLASS FEES: ₹" +
-        totalFees.toLocaleString("en-IN")
-    );
-
-}
-
-
-/* CLASS HISTORY BUTTON */
-
-const classHistoryButton =
-    document.getElementById("classHistoryBtn");
-
-if (classHistoryButton) {
-
-    classHistoryButton.addEventListener(
-        "click",
-        showClassHistory
+        "\nTOTAL CLASSES: " + balance.totalClasses +
+        "\nTOTAL FEES: ₹" +
+        balance.totalClassFees.toLocaleString("en-IN") +
+        "\nTOTAL PAID: ₹" +
+        balance.totalAdjusted.toLocaleString("en-IN") +
+        "\nPENDING FEES: ₹" +
+        balance.pendingFees.toLocaleString("en-IN") +
+        "\nADVANCE PAYMENT: ₹" +
+        balance.advancePayment.toLocaleString("en-IN")
     );
 
 }
