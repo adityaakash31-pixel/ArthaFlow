@@ -60,7 +60,10 @@ function updateStudentDashboard() {
 }
 
 
-/* DISPLAY STUDENTS */
+
+/* =====================================
+   STUDENT PROFILE AND EDIT
+===================================== */
 
 function renderStudents(showArchived = false) {
 
@@ -97,16 +100,39 @@ function renderStudents(showArchived = false) {
 
         const fee = document.createElement("p");
         fee.textContent =
-            "Fee: ₹" + student.feeAmount;
+            "Fee: ₹" + student.feeAmount +
+            " (" + student.feeType + ")";
+
+        const profileBtn = document.createElement("button");
+
+        profileBtn.textContent = "View Profile";
+
+        profileBtn.onclick = function () {
+
+            viewStudentProfile(student.id);
+
+        };
 
         card.appendChild(name);
         card.appendChild(details);
         card.appendChild(fee);
+        card.appendChild(profileBtn);
+
+        const editBtn = document.createElement("button");
+
+        editBtn.textContent = "Edit Student";
+
+        editBtn.onclick = function () {
+
+            editStudent(student.id);
+
+        };
+
+        card.appendChild(editBtn);
 
         if (student.status === "Active") {
 
-            const archiveBtn =
-                document.createElement("button");
+            const archiveBtn = document.createElement("button");
 
             archiveBtn.textContent = "Archive Student";
 
@@ -119,15 +145,16 @@ function renderStudents(showArchived = false) {
                     student.status = "Archived";
 
                     saveHomeTuitionStudents();
+
                 }
+
             };
 
             card.appendChild(archiveBtn);
 
         } else {
 
-            const restoreBtn =
-                document.createElement("button");
+            const restoreBtn = document.createElement("button");
 
             restoreBtn.textContent = "Restore Student";
 
@@ -136,9 +163,11 @@ function renderStudents(showArchived = false) {
                 student.status = "Active";
 
                 saveHomeTuitionStudents();
+
             };
 
             card.appendChild(restoreBtn);
+
         }
 
         studentList.appendChild(card);
@@ -146,6 +175,83 @@ function renderStudents(showArchived = false) {
     });
 
     updateStudentDashboard();
+
+}
+
+
+/* VIEW STUDENT PROFILE */
+
+function viewStudentProfile(studentId) {
+
+    const student = homeTuitionStudents.find(
+        item => item.id === studentId
+    );
+
+    if (!student) return;
+
+    alert(
+        "STUDENT PROFILE\n\n" +
+        "Name: " + student.name + "\n" +
+        "Class: " + student.className + "\n" +
+        "Fee Type: " + student.feeType + "\n" +
+        "Fee Amount: ₹" + student.feeAmount + "\n" +
+        "Joining Date: " + student.joiningDate + "\n" +
+        "Status: " + student.status
+    );
+
+}
+
+
+/* EDIT STUDENT */
+
+function editStudent(studentId) {
+
+    const student = homeTuitionStudents.find(
+        item => item.id === studentId
+    );
+
+    if (!student) return;
+
+    const newName = prompt(
+        "Student Name:",
+        student.name
+    );
+
+    if (newName === null || !newName.trim()) return;
+
+    const newClass = prompt(
+        "Student Class:",
+        student.className
+    );
+
+    if (newClass === null || !newClass.trim()) return;
+
+    const newFee = prompt(
+        "Fee Amount:",
+        student.feeAmount
+    );
+
+    if (newFee === null) return;
+
+    const feeAmount = Number(newFee);
+
+    if (!Number.isFinite(feeAmount) || feeAmount <= 0) {
+
+        alert("Please enter a valid fee amount.");
+        return;
+
+    }
+
+    student.name = newName.trim();
+
+    student.className = newClass.trim();
+
+    student.feeAmount = feeAmount;
+
+    saveHomeTuitionStudents();
+
+    alert("Student details updated successfully!");
+
 }
 
 
