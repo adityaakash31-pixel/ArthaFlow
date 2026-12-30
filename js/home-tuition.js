@@ -822,3 +822,177 @@ if (paymentHistoryButton) {
     );
 
 }
+
+/* =====================================
+   STEP 14 - PER CLASS RECORD SYSTEM
+===================================== */
+
+function addClassRecord() {
+
+    const eligibleStudents = homeTuitionStudents.filter(
+        student =>
+            student.status === "Active" &&
+            student.feeType === "Per Class"
+    );
+
+    if (eligibleStudents.length === 0) {
+        alert("No active Per Class students found.");
+        return;
+    }
+
+    const studentOptions = eligibleStudents.map(
+        (student, index) =>
+            (index + 1) + ". " +
+            student.name + " - " +
+            student.className
+    ).join("\n");
+
+    const choice = prompt(
+        "SELECT STUDENT\n\n" +
+        studentOptions +
+        "\n\nEnter Student Number:"
+    );
+
+    if (choice === null) return;
+
+    const index = Number(choice) - 1;
+
+    if (
+        !Number.isInteger(index) ||
+        index < 0 ||
+        index >= eligibleStudents.length
+    ) {
+        alert("Invalid student selection.");
+        return;
+    }
+
+    const student = eligibleStudents[index];
+
+    const today = new Date();
+
+    const localToday =
+        today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0") + "-" +
+        String(today.getDate()).padStart(2, "0");
+
+    const classDate = prompt(
+        "Enter Class Date (YYYY-MM-DD):",
+        localToday
+    );
+
+    if (classDate === null) return;
+
+    if (!isValidHomeTuitionDate(classDate)) {
+        alert("Please enter a valid Class Date.");
+        return;
+    }
+
+    const subject = prompt(
+        "Enter Subject:",
+        student.subject || ""
+    );
+
+    if (subject === null) return;
+
+    const feeInput = prompt(
+        "Enter Fee for This Class (₹):",
+        student.feeAmount
+    );
+
+    if (feeInput === null) return;
+
+    const fee = Number(feeInput);
+
+    if (!Number.isFinite(fee) || fee <= 0) {
+        alert("Please enter a valid class fee.");
+        return;
+    }
+
+    const remarks = prompt(
+        "Remarks (Optional):"
+    );
+
+    if (remarks === null) return;
+
+    if (!Array.isArray(student.classRecords)) {
+        student.classRecords = [];
+    }
+
+    student.classRecords.push({
+
+        id: Date.now(),
+
+        classDate: classDate,
+
+        subject: subject.trim(),
+
+        fee: fee,
+
+        remarks: remarks.trim(),
+
+        createdAt: new Date().toISOString()
+
+    });
+
+    saveHomeTuitionStudents();
+
+    const totalClasses = student.classRecords.length;
+
+    const totalClassFees = student.classRecords.reduce(
+        (total, record) =>
+            total + Number(record.fee || 0),
+        0
+    );
+
+    alert(
+        "CLASS RECORD SAVED!\n\n" +
+        "Student: " + student.name + "\n" +
+        "Class Date: " + classDate + "\n" +
+        "Subject: " + subject + "\n" +
+        "Class Fee: ₹" + fee + "\n\n" +
+        "Total Classes: " + totalClasses + "\n" +
+        "Total Class Fees: ₹" +
+        totalClassFees.toLocaleString("en-IN")
+    );
+
+}
+
+
+/* DATE VALIDATION */
+
+function isValidHomeTuitionDate(dateString) {
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+        return false;
+    }
+
+    const parts = dateString.split("-").map(Number);
+
+    const date = new Date(
+        parts[0],
+        parts[1] - 1,
+        parts[2]
+    );
+
+    return (
+        date.getFullYear() === parts[0] &&
+        date.getMonth() === parts[1] - 1 &&
+        date.getDate() === parts[2]
+    );
+
+}
+
+
+/* ADD CLASS RECORD BUTTON */
+
+const addClassRecordButton =
+    document.getElementById("addClassRecordBtn");
+
+if (addClassRecordButton) {
+
+    addClassRecordButton.addEventListener(
+        "click",
+        addClassRecord
+    );
+
+}
