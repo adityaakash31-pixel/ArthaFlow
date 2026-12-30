@@ -719,3 +719,106 @@ function updateStudentDashboard() {
 
 }
 
+/* =====================================
+   STEP 13 - PAYMENT HISTORY
+===================================== */
+
+function showPaymentHistory() {
+
+    if (homeTuitionStudents.length === 0) {
+        alert("No student records found.");
+        return;
+    }
+
+    const studentOptions = homeTuitionStudents.map(
+        (student, index) =>
+            (index + 1) + ". " + student.name
+    ).join("\n");
+
+    const choice = prompt(
+        "SELECT STUDENT\n\n" +
+        studentOptions +
+        "\n\nEnter Student Number:"
+    );
+
+    if (choice === null) return;
+
+    const index = Number(choice) - 1;
+
+    if (
+        !Number.isInteger(index) ||
+        index < 0 ||
+        index >= homeTuitionStudents.length
+    ) {
+        alert("Invalid student selection.");
+        return;
+    }
+
+    const student = homeTuitionStudents[index];
+
+    const payments = Array.isArray(student.payments)
+        ? student.payments
+        : [];
+
+    if (payments.length === 0) {
+
+        alert("No payment history found for " + student.name);
+
+        return;
+    }
+
+    const sortedPayments = [...payments].sort(
+        (a, b) =>
+            new Date(b.paymentDate) -
+            new Date(a.paymentDate)
+    );
+
+    let totalReceived = 0;
+
+    let history = "";
+
+    sortedPayments.forEach((payment, i) => {
+
+        const amount = Number(payment.amount || 0);
+
+        totalReceived += amount;
+
+        history +=
+            "\nPayment " + (i + 1) + "\n" +
+            "Date: " + payment.paymentDate + "\n" +
+            "Amount: ₹" + amount.toLocaleString("en-IN") + "\n" +
+            "Fee Period: " +
+            (payment.feePeriod || "Not Applicable") + "\n" +
+            "Classes: " +
+            (payment.classCount || "Not Applicable") + "\n" +
+            "Mode: " + payment.paymentMode + "\n" +
+            "Remarks: " + (payment.remarks || "-") +
+            "\n----------------------\n";
+
+    });
+
+    alert(
+        "PAYMENT HISTORY\n\n" +
+        "Student: " + student.name + "\n" +
+        "Class: " + student.className + "\n\n" +
+        history +
+        "\nTOTAL RECEIVED: ₹" +
+        totalReceived.toLocaleString("en-IN")
+    );
+
+}
+
+
+/* PAYMENT HISTORY BUTTON */
+
+const paymentHistoryButton =
+    document.getElementById("paymentHistoryBtn");
+
+if (paymentHistoryButton) {
+
+    paymentHistoryButton.addEventListener(
+        "click",
+        showPaymentHistory
+    );
+
+}
