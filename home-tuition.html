@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ArthaFlow - Home Tuition Manager</title>
+
+    <link rel="stylesheet" href="css/home-tuition.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>Home Tuition Manager</h2>
+
+        <a href="index.html">
+            Back to Dashboard
+        </a>
+    </header>
+
+    <main>
+
+        <section>
+            <h3>Overview</h3>
+
+            <div class="dashboard-grid">
+
+                <div class="card">
+                    <h4>Total Students</h4>
+                    <p id="totalStudents">0</p>
+                </div>
+
+                <div class="card">
+                    <h4>Active Students</h4>
+                    <p id="activeStudents">0</p>
+                </div>
+
+                <div class="card">
+                    <h4>Total Received</h4>
+                    <p id="totalReceived">₹0</p>
+                </div>
+
+                <div class="card">
+                    <h4>Pending Fees</h4>
+                    <p id="totalPending">₹0</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section>
+            <h3>Student Management</h3>
+
+            <button id="addStudentBtn">
+                + Add Student
+            </button>
+
+            <div id="studentList">
+                <p>No students added yet.</p>
+            </div>
+        </section>
+
+        <section>
+            <h3>Fee Management</h3>
+
+            <button id="collectFeeBtn">
+                Collect Fee
+            </button>
+
+            <button id="paymentHistoryBtn">
+                Payment History
+            </button>
+        </section>
+
+        <section>
+            <h3>Reports</h3>
+
+            <button id="reportsBtn">
+                View Reports
+            </button>
+
+            <button id="archivedStudentsBtn">
+                Archived Students
+            </button>
+        </section>
+
+    </main>
+
+    <script src="js/home-tuition.js"></script>
+
+</body>
+</html>
