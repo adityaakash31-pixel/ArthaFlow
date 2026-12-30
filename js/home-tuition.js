@@ -255,7 +255,9 @@ function editStudent(studentId) {
 }
 
 
-/* ADD STUDENT */
+/* =====================================
+   ADD STUDENT - COMPLETE DETAILS
+===================================== */
 
 function addStudent() {
 
@@ -263,19 +265,30 @@ function addStudent() {
 
     if (!name || !name.trim()) return;
 
+    const mobile = prompt("Enter Mobile Number:");
+
+    if (mobile === null) return;
+
     const className = prompt("Enter Student Class:");
 
     if (!className || !className.trim()) return;
 
-    const feeAmount = Number(
-        prompt("Enter Agreed Fee Amount:")
+    const subject = prompt("Enter Subject:");
+
+    if (subject === null) return;
+
+    const joiningDate = prompt(
+        "Enter Joining Date (YYYY-MM-DD):"
     );
 
+    if (!joiningDate) return;
+
     if (
-        !Number.isFinite(feeAmount) ||
-        feeAmount <= 0
+        !/^\d{4}-\d{2}-\d{2}$/.test(joiningDate) ||
+        isNaN(new Date(joiningDate).getTime()) ||
+        new Date(joiningDate).toISOString().slice(0, 10) !== joiningDate
     ) {
-        alert("Please enter a valid fee amount.");
+        alert("Please enter a valid Joining Date.");
         return;
     }
 
@@ -296,11 +309,39 @@ function addStudent() {
         return;
     }
 
-    const joiningDate = prompt(
-        "Enter Joining Date (YYYY-MM-DD):"
+    const feeAmount = Number(
+        prompt("Enter Agreed Fee Amount:")
     );
 
-    if (!joiningDate) return;
+    if (
+        !Number.isFinite(feeAmount) ||
+        feeAmount <= 0
+    ) {
+        alert("Please enter a valid fee amount.");
+        return;
+    }
+
+    let dueDate = "";
+
+    if (normalizedFeeType === "monthly") {
+
+        dueDate = prompt(
+            "Enter Monthly Fee Due Date (1-31):"
+        );
+
+        if (
+            dueDate === null ||
+            !/^\d{1,2}$/.test(dueDate) ||
+            Number(dueDate) < 1 ||
+            Number(dueDate) > 31
+        ) {
+            alert("Please enter a valid due date (1-31).");
+            return;
+        }
+
+        dueDate = Number(dueDate);
+
+    }
 
     const student = {
 
@@ -308,16 +349,22 @@ function addStudent() {
 
         name: name.trim(),
 
+        mobile: mobile.trim(),
+
         className: className.trim(),
 
-        feeAmount: feeAmount,
+        subject: subject.trim(),
+
+        joiningDate: joiningDate,
 
         feeType:
             normalizedFeeType === "monthly"
                 ? "Monthly"
                 : "Per Class",
 
-        joiningDate: joiningDate,
+        feeAmount: feeAmount,
+
+        dueDate: dueDate,
 
         status: "Active",
 
@@ -330,7 +377,9 @@ function addStudent() {
     saveHomeTuitionStudents();
 
     alert("Student added successfully!");
+
 }
+
 
 
 /* ARCHIVED STUDENTS */
