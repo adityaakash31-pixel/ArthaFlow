@@ -25,6 +25,8 @@ function loadStudents() {
 
     renderStudents();
     updateDashboard();
+   renderFeeManagement();
+   renderStudentHistory();
 }
 
 function saveStudents() {
@@ -999,6 +1001,308 @@ $("feeSearch").addEventListener("input", renderFeeManagement);
 $("feeStatusFilter").addEventListener("change", renderFeeManagement);
 
 
+/* =====================================
+   STEP 3 - STUDENT HISTORY
+===================================== */
+
+function formatHistoryDate(value) {
+    if (!value) return "-";
+
+    const date = new Date(value + "T00:00:00");
+
+    if (Number.isNaN(date.getTime())) {
+        return escapeHTML(value);
+    }
+
+    return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+function renderStudentHistory() {
+    const select = $("historyStudent");
+    if (!select) return;
+
+    const previous = select.value;
+
+    select.innerHTML = '<option value="">Select Student</option>';
+
+    homeTuitionStudents
+        .filter(student => student.status !== "Deleted")
+        .forEach(student => {
+            const option = document.createElement("option");
+            option.value = student.id;
+            option.textContent =
+                student.name + " - " + student.className +
+                " (" + student.status + ")";
+            select.appendChild(option);
+        });
+
+    if (homeTuitionStudents.some(
+        student => String(student.id) === previous &&
+        student.status !== "Deleted"
+    )) {
+        select.value = previous;
+    }
+
+    if (select.value) {
+        showStudentHistory();
+    } else {
+        $("studentHistorySummary").classList.add("hidden");
+        $("historyStudentProfile").innerHTML = "";
+        $("studentHistoryList").innerHTML = "";
+        $("historyEmptyMessage").style.display = "block";
+        $("historyEmptyMessage").textContent =
+            "Select a student to view their history.";
+    }
+}
+
+function showStudentHistory() {
+    const student = getStudent($("historyStudent").value);
+
+    const list = $("studentHistoryList");
+    const empty = $("historyEmptyMessage");
+
+    list.innerHTML = "";
+    $("historyStudentProfile").innerHTML = "";
+
+    if (!student) {
+        $("studentHistorySummary").classList.add("hidden");
+        empty.style.display = "block";
+        empty.textContent = "Select a student to view their history.";
+        return;
+    }
+
+    ensureFeeData(student);
+
+    const totals = getStudentFeeTotals(student);
+
+    $("studentHistorySummary").classList.remove("hidden");
+
+    $("historyTotalFee").textContent = money(totals.total);
+    $("historyReceived").textContent = money(totals.received);
+    $("historyRemaining").textContent = money(totals.remaining);
+    $("historyAdvance").textContent = money(totals.advance);
+
+    /* Complete Student Profile */
+
+    $("historyStudentProfile").innerHTML = `
+        <h4>Complete Student Profile</h4>
+
+        <div class="history-profile-row">
+            <strong>Name:</strong> ${escapeHTML(student.name)}
+        </div>
+
+        <div class="history-profile-row">
+            <strong>Class:</strong> ${escapeHTML(student.className)}
+        </div>
+
+        <div class="history-profile-row">
+            <strong>Mobile:</strong> ${escapeHTML(student.mobile || "-")}
+        </div>
+
+        <div class="history-profile-row">
+            <strong>Subject:</strong> ${escapeHTML(student.subject || "-")}
+        </div>
+
+        <div class="history-profile-row">
+            <strong>Joining Date:</strong>
+            ${formatHistoryDate(student.joiningDate)}
+        </div>
+
+        <div class="history-profile-row">
+            <strong>Leave Date:</strong>
+            ${formatHistoryDate(student.leaveDate)}
+        </div>
+
+        <div class="history-profile-row">
+            <strong>Current Status:</strong>
+            ${escapeHTML(student.status)}
+        </div>
+
+        <div class="history-profile-row">
+            <strong>Fee Type:</strong>
+            ${escapeHTML(student.feeType || "-")}
+        </div>
+
+        <div class="history-profile-row">
+            <strong>Agreed Fee:</strong>
+            ${money(student.feeAmount)}
+        </div>
+    `;
+
+    const filter = $("historyFilter").value;
+    const entries = [];
+
+    /* Joining History */
+
+    entries.push({
+        type: "Profile",
+        date: student.joiningDate,
+        title: "Student Joined",
+        details: [
+            "Student: " + student.name,
+            "Class: " + student.className,
+            "Joining Date: " + student.joiningDate
+        ]
+    });
+
+    /* Leaving History */
+
+    if (student.leaveDate) {
+        entries.push({
+            type: "Profile",
+            date: student.leaveDate,
+            title: "Student Leave Date",
+            details: [
+                "Student: " + student.name,
+                "Leave Date: " + student.leaveDate
+            ]
+        });
+    }
+
+    /* Current Status */
+
+    entries.push({
+        type: "Profile",
+        date: student.updatedAt
+            ? student.updatedAt.slice(0, 10)
+            : student.joiningDate,
+        title: "Current Student Status",
+        details: [
+            "Status: " + student.status
+        ]
+    });
+
+    /* Fee History */
+
+    student.feeDues.forEach(due => {
+        const paid = getDuePaid(student, due.id);
+        const pending = getDueRemaining(student, due);
+
+        let category = "Fee";
+
+        if (due.feeType === "Monthly") category = "Monthly";
+        if (due.feeType === "Yearly") category = "Yearly";
+        if (due.feeType === "Per Class") category = "Class";
+
+        entries.push({
+            type: category,
+            date: due.createdAt
+                ? due.createdAt.slice(0, 10)
+                : due.dueDate,
+            title: category === "Class"
+                ? "Class Fee Record"
+                : "Fee Due Created",
+            details: [
+                "Fee Type: " + due.feeType,
+                "Period: " + due.period,
+                "Fee Amount: " + money(due.amount),
+                "Received: " + money(paid),
+                "Remaining: " + money(pending),
+                "Due Date: " + due.dueDate,
+                ...(due.subject ? ["Subject: " + due.subject] : [])
+            ]
+        });
+    });
+
+    /* Payment History */
+
+    student.payments.forEach(payment => {
+        const allocationDetails = [];
+
+        (payment.allocations || []).forEach(allocation => {
+            const due = student.feeDues.find(
+                item => String(item.id) === String(allocation.dueId)
+            );
+
+            if (due) {
+                allocationDetails.push(
+                    due.period + ": " + money(allocation.amount)
+                );
+            }
+        });
+
+        entries.push({
+            type: "Payment",
+            date: payment.paymentDate,
+            title: "Fee Payment Received",
+            details: [
+                "Amount: " + money(payment.amount),
+                "Payment Mode: " + (payment.paymentMode || "-"),
+                "Allocated To: " +
+                    (allocationDetails.length
+                        ? allocationDetails.join(", ")
+                        : "Advance"),
+                "Advance: " + money(payment.advanceAmount || 0),
+                "Remarks: " + (payment.remarks || "-")
+            ]
+        });
+    });
+
+    /* Filter History */
+
+    const filteredEntries = entries.filter(entry => {
+        return filter === "All" || entry.type === filter;
+    });
+
+    filteredEntries.sort((a, b) =>
+        String(b.date || "").localeCompare(String(a.date || ""))
+    );
+
+    $("historyHeading").textContent =
+        filter === "All"
+            ? "Complete Student Timeline"
+            : filter + " History";
+
+    empty.style.display =
+        filteredEntries.length ? "none" : "block";
+
+    if (!filteredEntries.length) {
+        empty.textContent = "No records available in this category.";
+        return;
+    }
+
+    filteredEntries.forEach(entry => {
+        const card = document.createElement("div");
+
+        card.className = "history-entry " +
+            (entry.type === "Payment" ? "payment" :
+             entry.type === "Fee" ||
+             entry.type === "Monthly" ||
+             entry.type === "Yearly" ||
+             entry.type === "Class" ? "fee" : "profile");
+
+        card.innerHTML = `
+            <h4>${escapeHTML(entry.title)}</h4>
+
+            <p class="history-date">
+                Date: ${formatHistoryDate(entry.date)}
+            </p>
+
+            ${entry.details.map(detail =>
+                `<p>${escapeHTML(detail)}</p>`
+            ).join("")}
+        `;
+
+        list.appendChild(card);
+    });
+}
+
+/* Student History Events */
+
+$("historyStudent").addEventListener(
+    "change",
+    showStudentHistory
+);
+
+$("historyFilter").addEventListener(
+    "change",
+    showStudentHistory
+);
+
 
 /* =====================================
    INITIALIZE
@@ -1008,4 +1312,5 @@ updateFeeFields();
 updateStatusFields();
 loadStudents();
 renderFeeManagement();
+renderStudentHistory();
 
