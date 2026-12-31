@@ -439,3 +439,127 @@ label {
         font-size: 18px;
     }
 }
+
+/* STEP 3 - STUDENT HISTORY */
+
+.history-panel {
+    margin-top: 20px;
+}
+
+.history-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 15px;
+    margin-top: 18px;
+}
+
+.history-selector label {
+    margin-bottom: -5px;
+}
+
+.history-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.history-summary > div {
+    background: #f3f6fc;
+    padding: 13px;
+    border-radius: 9px;
+}
+
+.history-summary span {
+    display: block;
+    color: #667085;
+    font-size: 12px;
+}
+
+.history-summary strong {
+    display: block;
+    color: #1e3a8a;
+    margin-top: 7px;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.history-profile {
+    margin-top: 18px;
+    padding: 15px;
+    background: #f8f9fc;
+    border-radius: 10px;
+}
+
+.history-profile h4 {
+    margin: 0 0 10px;
+}
+
+.history-heading {
+    margin: 22px 0 12px;
+}
+
+.history-timeline {
+    display: grid;
+    gap: 10px;
+}
+
+.history-entry {
+    border: 1px solid #e3e8f1;
+    border-left: 4px solid #1e3a8a;
+    border-radius: 9px;
+    padding: 13px;
+    background: white;
+}
+
+.history-entry.payment {
+    border-left-color: #16834b;
+}
+
+.history-entry.fee {
+    border-left-color: #d18a19;
+}
+
+.history-entry.profile {
+    border-left-color: #7552a3;
+}
+
+.history-entry h4 {
+    margin: 0 0 7px;
+    font-size: 14px;
+}
+
+.history-entry p {
+    margin: 5px 0;
+    color: #667085;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.history-date {
+    color: #1e3a8a !important;
+    font-weight: bold;
+}
+
+.history-profile-row {
+    padding: 6px 0;
+    font-size: 13px;
+    border-bottom: 1px solid #e9edf4;
+    overflow-wrap: anywhere;
+}
+
+.history-profile-row strong {
+    display: inline-block;
+    min-width: 125px;
+}
+
+@media (max-width: 650px) {
+    .history-selector {
+        grid-template-columns: 1fr;
+    }
+
+    .history-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
