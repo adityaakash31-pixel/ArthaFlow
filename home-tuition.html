@@ -68,6 +68,173 @@
         </p>
     </section>
 
+    
+<section class="panel fee-panel">
+    <div class="section-heading">
+        <div>
+            <h3>Fee Management</h3>
+            <p>Manage fee dues and student payments.</p>
+        </div>
+        <button class="primary-btn" id="createFeeBtn">
+            + Create Fee Due
+        </button>
+    </div>
+
+    <div class="fee-summary-grid">
+        <div class="fee-summary-card">
+            <span>Total Fees</span>
+            <strong id="feeTotal">₹0</strong>
+        </div>
+        <div class="fee-summary-card">
+            <span>Received</span>
+            <strong id="feeReceived">₹0</strong>
+        </div>
+        <div class="fee-summary-card">
+            <span>Remaining</span>
+            <strong id="feeRemaining">₹0</strong>
+        </div>
+        <div class="fee-summary-card">
+            <span>Advance</span>
+            <strong id="feeAdvance">₹0</strong>
+        </div>
+    </div>
+
+    <div class="fee-actions">
+        <button class="secondary-btn" id="collectFeeBtn">
+            Collect Fee
+        </button>
+        <button class="secondary-btn" id="paymentHistoryBtn">
+            Payment History
+        </button>
+    </div>
+
+    <div class="toolbar">
+        <input type="search" id="feeSearch"
+               placeholder="Search student fee records">
+        <select id="feeStatusFilter">
+            <option value="All">All Fee Records</option>
+            <option value="Pending">Pending</option>
+            <option value="Partial">Partially Paid</option>
+            <option value="Paid">Paid</option>
+        </select>
+    </div>
+
+    <div id="feeRecordList" class="fee-record-list"></div>
+    <p id="feeEmptyMessage" class="empty-message">
+        No fee records created yet.
+    </p>
+</section>
+
+<!-- Create Fee Due Modal -->
+<div class="modal" id="feeDueModal">
+    <div class="modal-box">
+        <div class="modal-heading">
+            <h3>Create Fee Due</h3>
+            <button type="button" class="close-btn"
+                    data-close="feeDueModal">×</button>
+        </div>
+
+        <form id="feeDueForm">
+            <label>Student *</label>
+            <select id="feeStudent" required></select>
+
+            <label>Fee Type</label>
+            <input type="text" id="feeTypeDisplay" readonly>
+
+            <label id="feePeriodLabel">Fee Period *</label>
+            <input type="text" id="feePeriod"
+                   placeholder="e.g. January 2027" required>
+
+            <label>Fee Amount (₹) *</label>
+            <input type="number" id="dueAmount"
+                   min="0.01" step="0.01" required>
+
+            <label>Due Date *</label>
+            <input type="date" id="feeDueDate" required>
+
+            <div id="classFeeFields" class="hidden">
+                <label>Class Subject</label>
+                <input type="text" id="classFeeSubject"
+                       placeholder="Subject taught">
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-btn"
+                        data-close="feeDueModal">Cancel</button>
+                <button type="submit" class="primary-btn">
+                    Save Fee Due
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Collect Fee Modal -->
+<div class="modal" id="collectFeeModal">
+    <div class="modal-box">
+        <div class="modal-heading">
+            <h3>Collect Fee</h3>
+            <button type="button" class="close-btn"
+                    data-close="collectFeeModal">×</button>
+        </div>
+
+        <form id="collectFeeForm">
+            <label>Student *</label>
+            <select id="paymentStudent" required></select>
+
+            <div id="paymentBalanceInfo" class="payment-balance-info">
+                Select a student to view fee balance.
+            </div>
+
+            <label>Payment Amount (₹) *</label>
+            <input type="number" id="paymentAmount"
+                   min="0.01" step="0.01" required
+                   placeholder="Enter amount received">
+
+            <label>Payment Date *</label>
+            <input type="date" id="paymentDate" required>
+
+            <label>Payment Mode</label>
+            <select id="paymentMode">
+                <option value="Cash">Cash</option>
+                <option value="UPI">UPI</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Remarks</label>
+            <input type="text" id="paymentRemarks"
+                   placeholder="Optional remarks">
+
+            <p class="form-note">
+                Payment will first be adjusted against the oldest pending fee.
+                Any extra amount will be saved as advance.
+            </p>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-btn"
+                        data-close="collectFeeModal">Cancel</button>
+                <button type="submit" class="primary-btn">
+                    Save Payment
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Payment History Modal -->
+<div class="modal" id="paymentHistoryModal">
+    <div class="modal-box">
+        <div class="modal-heading">
+            <h3>Payment History</h3>
+            <button type="button" class="close-btn"
+                    data-close="paymentHistoryModal">×</button>
+        </div>
+        <div id="paymentHistoryContent"></div>
+    </div>
+</div>
+
+
 </main>
 
 <!-- Student Form -->
