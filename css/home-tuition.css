@@ -793,3 +793,58 @@ label {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+/* STEP 6 - ADDITIONAL FEATURES */
+
+.additional-tools-panel {
+  margin-top: 20px;
+}
+
+.additional-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.additional-tool-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e1e6ef;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.additional-tool-card h4 {
+  margin: 0 0 8px;
+  color: #1e3a8a;
+}
+
+.additional-tool-card p {
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 58px;
+}
+
+.additional-tool-card input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  margin: 8px 0 12px;
+  font-size: 12px;
+}
+
+.additional-tool-card button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+@media (max-width: 750px) {
+  .additional-tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .additional-tool-card p {
+    min-height: auto;
+  }
+}
