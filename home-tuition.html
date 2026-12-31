@@ -1,105 +1,162 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ArthaFlow - Home Tuition Manager</title>
-
     <link rel="stylesheet" href="css/home-tuition.css">
 </head>
-
 <body>
 
-    <header>
+<header class="topbar">
+    <div>
         <h2>Home Tuition Manager</h2>
+        <p>Student Management System</p>
+    </div>
+    <a class="back-btn" href="index.html">Dashboard</a>
+</header>
 
-        <a href="index.html">
-            Back to Dashboard
-        </a>
-    </header>
+<main class="container">
 
-    <main>
+    <section class="summary-grid">
+        <div class="summary-card">
+            <span>Total Students</span>
+            <strong id="totalStudents">0</strong>
+        </div>
+        <div class="summary-card">
+            <span>Active Students</span>
+            <strong id="activeStudents">0</strong>
+        </div>
+        <div class="summary-card">
+            <span>Inactive Students</span>
+            <strong id="inactiveStudents">0</strong>
+        </div>
+        <div class="summary-card">
+            <span>Archived Students</span>
+            <strong id="archivedStudents">0</strong>
+        </div>
+    </section>
 
-        <section>
-            <h3>Overview</h3>
-
-            <div class="dashboard-grid">
-
-                <div class="card">
-                    <h4>Total Students</h4>
-                    <p id="totalStudents">0</p>
-                </div>
-
-                <div class="card">
-                    <h4>Active Students</h4>
-                    <p id="activeStudents">0</p>
-                </div>
-
-                <div class="card">
-                    <h4>Total Received</h4>
-                    <p id="totalReceived">₹0</p>
-                </div>
-
-                <div class="card">
-                    <h4>Pending Fees</h4>
-                    <p id="totalPending">₹0</p>
-                </div>
-
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <h3>Student Management</h3>
+                <p>Manage all your home tuition students.</p>
             </div>
-        </section>
-
-        <section>
-            <h3>Student Management</h3>
-
-            <button id="addStudentBtn">
+            <button class="primary-btn" id="addStudentBtn">
                 + Add Student
             </button>
+        </div>
 
-            <div id="studentList">
-                <p>No students added yet.</p>
+        <div class="toolbar">
+            <input type="search" id="studentSearch"
+                   placeholder="Search student name, class or mobile">
+
+            <select id="studentFilter">
+                <option value="Active">Active Students</option>
+                <option value="Inactive">Inactive Students</option>
+                <option value="Archived">Archived Students</option>
+                <option value="Deleted">Recycle Bin</option>
+                <option value="All">All Students</option>
+            </select>
+        </div>
+
+        <div id="studentList" class="student-list"></div>
+        <p id="emptyMessage" class="empty-message">
+            No students added yet.
+        </p>
+    </section>
+
+</main>
+
+<!-- Student Form -->
+<div class="modal" id="studentModal">
+    <div class="modal-box">
+        <div class="modal-heading">
+            <h3 id="formTitle">Add Student</h3>
+            <button type="button" class="close-btn"
+                    data-close="studentModal">×</button>
+        </div>
+
+        <form id="studentForm">
+            <input type="hidden" id="studentId">
+
+            <label>Student Name *</label>
+            <input type="text" id="studentName"
+                   placeholder="Enter student name" required>
+
+            <label>Class *</label>
+            <input type="text" id="className"
+                   placeholder="e.g. Class 10" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" id="mobile"
+                   inputmode="numeric" maxlength="15"
+                   placeholder="Enter mobile number">
+
+            <label>Subject</label>
+            <input type="text" id="subject"
+                   placeholder="e.g. Mathematics">
+
+            <label>Joining Date *</label>
+            <input type="date" id="joiningDate" required>
+
+            <label>Fee Type *</label>
+            <select id="feeType" required>
+                <option value="Monthly">Monthly</option>
+                <option value="Yearly">Yearly</option>
+                <option value="Per Class">Per Class</option>
+            </select>
+
+            <label id="feeAmountLabel">Fee Amount (₹) *</label>
+            <input type="number" id="feeAmount"
+                   min="0" step="0.01" required
+                   placeholder="Enter agreed fee">
+
+            <div id="dueDayGroup">
+                <label id="dueDayLabel">Monthly Due Day</label>
+                <input type="number" id="dueDay"
+                       min="1" max="31" value="10">
             </div>
-        </section>
 
-        <section>
-            <h3>Fee Management</h3>
+            <label>Student Status</label>
+            <select id="studentStatus">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
 
-            <button id="collectFeeBtn">
-                Collect Fee
-            </button>
+            <div id="leaveDateGroup" class="hidden">
+                <label>Leave Date</label>
+                <input type="date" id="leaveDate">
+            </div>
 
-            <button id="addClassRecordBtn">
-                + Add Class Record
-            </button>
+            <div class="form-actions">
+                <button type="button" class="secondary-btn"
+                        data-close="studentModal">Cancel</button>
+                <button type="submit" class="primary-btn">
+                    Save Student
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 
-            <button id="paymentHistoryBtn">
-                Payment History
-            </button>
-        </section>
+<!-- Profile Modal -->
+<div class="modal" id="profileModal">
+    <div class="modal-box">
+        <div class="modal-heading">
+            <h3>Student Profile</h3>
+            <button type="button" class="close-btn"
+                    data-close="profileModal">×</button>
+        </div>
+        <div id="profileContent"></div>
+    </div>
+</div>
 
-        <section>
-            <h3>Reports</h3>
+<!-- App Message -->
+<div id="appMessage" class="app-message"></div>
 
-            <button id="reportsBtn">
-                View Reports
-            </button>
-
-            <button id="archivedStudentsBtn">
-                Archived Students
-            </button>
-
-            <button id="classHistoryBtn">
-                 Class History
-            </button>
-            
-        </section>
-
-    </main>
-
-    <script src="js/home-tuition.js"></script>
-
+<script src="js/home-tuition.js"></script>
 </body>
 </html>
