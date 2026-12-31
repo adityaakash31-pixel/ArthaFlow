@@ -528,6 +528,478 @@ document.querySelectorAll(".modal").forEach(modal => {
     });
 });
 
+
+/* =====================================
+   STEP 2 - FEE MANAGEMENT
+===================================== */
+
+function money(amount) {
+    return "₹" + Number(amount || 0).toLocaleString("en-IN", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+    });
+}
+
+function ensureFeeData(student) {
+    if (!Array.isArray(student.feeDues)) {
+        student.feeDues = [];
+    }
+
+    if (!Array.isArray(student.payments)) {
+        student.payments = [];
+    }
+}
+
+function getDuePaid(student, dueId) {
+    ensureFeeData(student);
+
+    return student.payments.reduce((total, payment) => {
+        const allocated = Array.isArray(payment.allocations)
+            ? payment.allocations : [];
+
+        return total + allocated.reduce((sum, item) => {
+            return String(item.dueId) === String(dueId)
+                ? sum + Number(item.amount || 0)
+                : sum;
+        }, 0);
+    }, 0);
+}
+
+function getDueRemaining(student, due) {
+    return Math.max(
+        0,
+        Number(due.amount || 0) - getDuePaid(student, due.id)
+    );
+}
+
+function getStudentAdvance(student) {
+    ensureFeeData(student);
+
+    return student.payments.reduce((total, payment) => {
+        return total + Number(payment.advanceAmount || 0);
+    }, 0);
+}
+
+function getStudentFeeTotals(student) {
+    ensureFeeData(student);
+
+    const total = student.feeDues.reduce(
+        (sum, due) => sum + Number(due.amount || 0), 0
+    );
+
+    const received = student.payments.reduce(
+        (sum, payment) => sum + Number(payment.amount || 0), 0
+    );
+
+    const remaining = student.feeDues.reduce(
+        (sum, due) => sum + getDueRemaining(student, due), 0
+    );
+
+    return {
+        total,
+        received,
+        remaining,
+        advance: getStudentAdvance(student)
+    };
+}
+
+function updateFeeStudentOptions() {
+    const activeStudents = homeTuitionStudents.filter(
+        student => student.status === "Active"
+    );
+
+    ["feeStudent", "paymentStudent"].forEach(id => {
+        const select = $(id);
+        const previous = select.value;
+
+        select.innerHTML = '<option value="">Select Student</option>';
+
+        activeStudents.forEach(student => {
+            const option = document.createElement("option");
+            option.value = student.id;
+            option.textContent =
+                student.name + " - " + student.className;
+            select.appendChild(option);
+        });
+
+        if (activeStudents.some(
+            student => String(student.id) === previous
+        )) {
+            select.value = previous;
+        }
+    });
+}
+
+function openCreateFeeForm() {
+    updateFeeStudentOptions();
+
+    $("feeDueForm").reset();
+    $("feeTypeDisplay").value = "";
+    $("feeDueDate").value = new Date().toISOString().slice(0, 10);
+    $("classFeeSubject").value = "";
+
+    updateFeeDueFields();
+    openModal("feeDueModal");
+}
+
+function updateFeeDueFields() {
+    const student = getStudent($("feeStudent").value);
+
+    if (!student) {
+        $("feeTypeDisplay").value = "";
+        $("classFeeFields").classList.add("hidden");
+        return;
+    }
+
+    const type = student.feeType || "Monthly";
+
+    $("feeTypeDisplay").value = type;
+    $("dueAmount").value = student.feeAmount || "";
+
+    if (type === "Monthly") {
+        $("feePeriodLabel").textContent = "Month and Year *";
+        $("feePeriod").placeholder = "e.g. January 2027";
+        $("classFeeFields").classList.add("hidden");
+    } else if (type === "Yearly") {
+        $("feePeriodLabel").textContent = "Year *";
+        $("feePeriod").placeholder = "e.g. 2027";
+        $("classFeeFields").classList.add("hidden");
+    } else {
+        $("feePeriodLabel").textContent = "Class Record / Description *";
+        $("feePeriod").placeholder = "e.g. Mathematics Class";
+        $("classFeeFields").classList.remove("hidden");
+    }
+}
+
+$("feeStudent").addEventListener("change", updateFeeDueFields);
+
+$("feeDueForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const student = getStudent($("feeStudent").value);
+
+    if (!student || student.status !== "Active") {
+        showMessage("Please select an active student.");
+        return;
+    }
+
+    ensureFeeData(student);
+
+    const type = student.feeType || "Monthly";
+    const period = $("feePeriod").value.trim();
+    const amount = Number($("dueAmount").value);
+    const dueDate = $("feeDueDate").value;
+    const subject = $("classFeeSubject").value.trim();
+
+    if (!period || !Number.isFinite(amount) || amount <= 0 ||
+        !isValidDate(dueDate)) {
+        showMessage("Please enter valid fee details.");
+        return;
+    }
+
+    if (type === "Yearly" && !/^\d{4}$/.test(period)) {
+        showMessage("Enter the year in YYYY format.");
+        return;
+    }
+
+    if (type === "Monthly" &&
+        !/^[A-Za-z]+\s+\d{4}$/.test(period)) {
+        showMessage("Enter the month and year, e.g. January 2027.");
+        return;
+    }
+
+    const duplicate = student.feeDues.some(due =>
+        due.feeType === type &&
+        due.period.toLowerCase() === period.toLowerCase()
+    );
+
+    if (duplicate && type !== "Per Class") {
+        showMessage("Fee for this period already exists.");
+        return;
+    }
+
+    student.feeDues.push({
+        id: "due_" + Date.now() + "_" +
+            Math.random().toString(36).slice(2, 7),
+        feeType: type,
+        period,
+        amount,
+        dueDate,
+        subject: type === "Per Class" ? subject : "",
+        createdAt: new Date().toISOString()
+    });
+
+    saveStudents();
+    closeModal("feeDueModal");
+    showMessage("Fee due created successfully.");
+});
+
+function openCollectFeeForm() {
+    updateFeeStudentOptions();
+
+    $("collectFeeForm").reset();
+    $("paymentDate").value = new Date().toISOString().slice(0, 10);
+    $("paymentBalanceInfo").textContent =
+        "Select a student to view fee balance.";
+
+    openModal("collectFeeModal");
+}
+
+function updatePaymentBalanceInfo() {
+    const student = getStudent($("paymentStudent").value);
+
+    if (!student) {
+        $("paymentBalanceInfo").textContent =
+            "Select a student to view fee balance.";
+        return;
+    }
+
+    const totals = getStudentFeeTotals(student);
+
+    $("paymentBalanceInfo").innerHTML = `
+        Total Fees: <strong>${money(totals.total)}</strong><br>
+        Received: <strong>${money(totals.received)}</strong><br>
+        Remaining: <strong>${money(totals.remaining)}</strong><br>
+        Advance: <strong>${money(totals.advance)}</strong>
+    `;
+}
+
+$("paymentStudent").addEventListener(
+    "change",
+    updatePaymentBalanceInfo
+);
+
+$("collectFeeForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const student = getStudent($("paymentStudent").value);
+
+    if (!student || student.status !== "Active") {
+        showMessage("Please select an active student.");
+        return;
+    }
+
+    ensureFeeData(student);
+
+    const amount = Number($("paymentAmount").value);
+    const paymentDate = $("paymentDate").value;
+
+    if (!Number.isFinite(amount) || amount <= 0 ||
+        !isValidDate(paymentDate)) {
+        showMessage("Please enter a valid payment amount and date.");
+        return;
+    }
+
+    const dues = [...student.feeDues].sort((a, b) => {
+        return String(a.dueDate).localeCompare(String(b.dueDate));
+    });
+
+    let amountLeft = amount;
+    const allocations = [];
+
+    dues.forEach(due => {
+        if (amountLeft <= 0) return;
+
+        const remaining = getDueRemaining(student, due);
+        if (remaining <= 0) return;
+
+        const allocated = Math.min(amountLeft, remaining);
+
+        allocations.push({
+            dueId: due.id,
+            amount: allocated
+        });
+
+        amountLeft -= allocated;
+    });
+
+    student.payments.push({
+        id: "pay_" + Date.now() + "_" +
+            Math.random().toString(36).slice(2, 7),
+        amount,
+        paymentDate,
+        paymentMode: $("paymentMode").value,
+        remarks: $("paymentRemarks").value.trim(),
+        allocations,
+        advanceAmount: amountLeft,
+        createdAt: new Date().toISOString()
+    });
+
+    saveStudents();
+    closeModal("collectFeeModal");
+    showMessage(
+        amountLeft > 0
+            ? "Payment saved. Extra amount added to advance."
+            : "Payment saved successfully."
+    );
+});
+
+function renderFeeManagement() {
+    if (!$("feeRecordList")) return;
+
+    updateFeeStudentOptions();
+
+    let total = 0;
+    let received = 0;
+    let remaining = 0;
+    let advance = 0;
+
+    homeTuitionStudents.forEach(student => {
+        if (student.status === "Deleted") return;
+
+        const totals = getStudentFeeTotals(student);
+
+        total += totals.total;
+        received += totals.received;
+        remaining += totals.remaining;
+        advance += totals.advance;
+    });
+
+    $("feeTotal").textContent = money(total);
+    $("feeReceived").textContent = money(received);
+    $("feeRemaining").textContent = money(remaining);
+    $("feeAdvance").textContent = money(advance);
+
+    const query = $("feeSearch").value.trim().toLowerCase();
+    const filter = $("feeStatusFilter").value;
+
+    const list = $("feeRecordList");
+    list.innerHTML = "";
+
+    const records = [];
+
+    homeTuitionStudents.forEach(student => {
+        if (student.status === "Deleted") return;
+
+        ensureFeeData(student);
+
+        student.feeDues.forEach(due => {
+            const paid = getDuePaid(student, due.id);
+            const pending = getDueRemaining(student, due);
+
+            let status = "Pending";
+            if (pending === 0) status = "Paid";
+            else if (paid > 0) status = "Partial";
+
+            const searchable = [
+                student.name,
+                student.className,
+                due.period,
+                due.feeType,
+                due.subject
+            ].join(" ").toLowerCase();
+
+            if (query && !searchable.includes(query)) return;
+            if (filter !== "All" && filter !== status) return;
+
+            records.push({
+                student,
+                due,
+                paid,
+                pending,
+                status
+            });
+        });
+    });
+
+    $("feeEmptyMessage").style.display =
+        records.length ? "none" : "block";
+
+    if (!records.length) {
+        $("feeEmptyMessage").textContent =
+            "No matching fee records found.";
+        return;
+    }
+
+    records.sort((a, b) =>
+        String(b.due.dueDate).localeCompare(String(a.due.dueDate))
+    );
+
+    records.forEach(record => {
+        const { student, due, paid, pending, status } = record;
+
+        const card = document.createElement("div");
+        card.className = "fee-record";
+
+        card.innerHTML = `
+            <h4>${escapeHTML(student.name)}
+                <span class="status ${status === "Paid" ? "" : "Inactive"}">
+                    ${status}
+                </span>
+            </h4>
+            <p>Class: ${escapeHTML(student.className)}</p>
+            <p>Fee Type: ${escapeHTML(due.feeType)}</p>
+            <p>Period: ${escapeHTML(due.period)}</p>
+            ${due.subject
+                ? `<p>Subject: ${escapeHTML(due.subject)}</p>`
+                : ""}
+            <p>Due Date: ${escapeHTML(due.dueDate)}</p>
+            <p>Total Fee: ${money(due.amount)}</p>
+            <p>Received: ${money(paid)}</p>
+            <p class="fee-balance">Remaining: ${money(pending)}</p>
+        `;
+
+        list.appendChild(card);
+    });
+}
+
+function showPaymentHistory() {
+    const content = $("paymentHistoryContent");
+    content.innerHTML = "";
+
+    const payments = [];
+
+    homeTuitionStudents.forEach(student => {
+        if (student.status === "Deleted") return;
+
+        ensureFeeData(student);
+
+        student.payments.forEach(payment => {
+            payments.push({ student, payment });
+        });
+    });
+
+    payments.sort((a, b) =>
+        String(b.payment.paymentDate).localeCompare(
+            String(a.payment.paymentDate)
+        )
+    );
+
+    if (!payments.length) {
+        content.innerHTML =
+            '<p class="empty-message">No payments recorded yet.</p>';
+    } else {
+        payments.forEach(({ student, payment }) => {
+            const item = document.createElement("div");
+            item.className = "history-item";
+
+            item.innerHTML = `
+                <strong>${escapeHTML(student.name)}</strong><br>
+                Amount: ${money(payment.amount)}<br>
+                Date: ${escapeHTML(payment.paymentDate)}<br>
+                Mode: ${escapeHTML(payment.paymentMode || "-")}<br>
+                Advance: ${money(payment.advanceAmount || 0)}<br>
+                Remarks: ${escapeHTML(payment.remarks || "-")}
+            `;
+
+            content.appendChild(item);
+        });
+    }
+
+    openModal("paymentHistoryModal");
+}
+
+/* Fee Management events */
+
+$("createFeeBtn").addEventListener("click", openCreateFeeForm);
+$("collectFeeBtn").addEventListener("click", openCollectFeeForm);
+$("paymentHistoryBtn").addEventListener("click", showPaymentHistory);
+
+$("feeSearch").addEventListener("input", renderFeeManagement);
+$("feeStatusFilter").addEventListener("change", renderFeeManagement);
+
+
+
 /* =====================================
    INITIALIZE
 ===================================== */
@@ -535,3 +1007,5 @@ document.querySelectorAll(".modal").forEach(modal => {
 updateFeeFields();
 updateStatusFields();
 loadStudents();
+renderFeeManagement();
+
