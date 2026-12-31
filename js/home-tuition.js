@@ -1538,6 +1538,406 @@ function renderMainDashboard() {
 }
 
 
+/* =====================================
+   STEP 5 - REPORTS
+===================================== */
+
+function updateReportFilters() {
+    const type = $("reportType").value;
+
+    $("reportStudentGroup").classList.toggle(
+        "hidden",
+        type !== "Student"
+    );
+
+    $("reportMonthGroup").classList.toggle(
+        "hidden",
+        type !== "Monthly"
+    );
+
+    $("reportYearGroup").classList.toggle(
+        "hidden",
+        type !== "Yearly"
+    );
+
+    $("reportFeeTypeGroup").classList.toggle(
+        "hidden",
+        type !== "FeeType"
+    );
+}
+
+function updateReportStudentOptions() {
+    const select = $("reportStudent");
+    const previous = select.value;
+
+    select.innerHTML = '<option value="">All Students</option>';
+
+    homeTuitionStudents
+        .filter(student => student.status !== "Deleted")
+        .forEach(student => {
+            const option = document.createElement("option");
+            option.value = student.id;
+            option.textContent =
+                student.name + " - " + student.className;
+            select.appendChild(option);
+        });
+
+    if (homeTuitionStudents.some(
+        student => String(student.id) === previous &&
+        student.status !== "Deleted"
+    )) {
+        select.value = previous;
+    }
+}
+
+function generateHomeTuitionReport() {
+
+    const type = $("reportType").value;
+    const selectedStudentId = $("reportStudent").value;
+    const selectedMonth = $("reportMonth").value;
+    const selectedYear = $("reportYear").value.trim();
+    const selectedFeeType = $("reportFeeType").value;
+
+    if (type === "Monthly" && !/^\d{4}-\d{2}$/.test(selectedMonth)) {
+        showMessage("Please select a valid month.");
+        return;
+    }
+
+    if (type === "Yearly" &&
+        !/^\d{4}$/.test(selectedYear)) {
+        showMessage("Please enter a valid year.");
+        return;
+    }
+
+    const students = homeTuitionStudents.filter(
+        student => student.status !== "Deleted"
+    );
+
+    const rows = [];
+
+    let totalFees = 0;
+    let totalReceived = 0;
+    let totalRemaining = 0;
+    let totalAdvance = 0;
+
+    students.forEach(student => {
+
+        ensureFeeData(student);
+
+        if (type === "Student" && selectedStudentId &&
+            String(student.id) !== selectedStudentId) {
+            return;
+        }
+
+        /* Fee Due Reports */
+
+        if (type !== "Payment") {
+
+            student.feeDues.forEach(due => {
+
+                const paid = getDuePaid(student, due.id);
+                const remaining = getDueRemaining(student, due);
+
+                if (type === "Monthly" &&
+                    due.dueDate.slice(0, 7) !== selectedMonth) {
+                    return;
+                }
+
+                if (type === "Yearly" &&
+                    due.dueDate.slice(0, 4) !== selectedYear) {
+                    return;
+                }
+
+                if (type === "FeeType" &&
+                    selectedFeeType !== "All" &&
+                    due.feeType !== selectedFeeType) {
+                    return;
+                }
+
+                if (type === "Pending" && remaining <= 0) {
+                    return;
+                }
+
+                rows.push({
+                    kind: "Fee",
+                    student: student.name,
+                    className: student.className,
+                    feeType: due.feeType,
+                    period: due.period,
+                    date: due.dueDate,
+                    amount: Number(due.amount || 0),
+                    received: paid,
+                    remaining
+                });
+
+                totalFees += Number(due.amount || 0);
+                totalReceived += paid;
+                totalRemaining += remaining;
+            });
+
+            if (type === "Student") {
+                totalAdvance += getStudentAdvance(student);
+            }
+        }
+
+        /* Payment Report */
+
+        if (type === "Payment") {
+
+            student.payments.forEach(payment => {
+
+                rows.push({
+                    kind: "Payment",
+                    student: student.name,
+                    className: student.className,
+                    feeType: "-",
+                    period: payment.remarks || "-",
+                    date: payment.paymentDate,
+                    amount: Number(payment.amount || 0),
+                    received: Number(payment.amount || 0),
+                    remaining: Number(payment.advanceAmount || 0),
+                    mode: payment.paymentMode || "-"
+                });
+
+                totalReceived += Number(payment.amount || 0);
+                totalAdvance += Number(payment.advanceAmount || 0);
+            });
+        }
+    });
+
+    rows.sort((a, b) =>
+        String(b.date || "").localeCompare(String(a.date || ""))
+    );
+
+    if (type === "Payment") {
+        totalFees = 0;
+        totalRemaining = 0;
+    }
+
+    if (type === "Pending") {
+        totalReceived = rows.reduce(
+            (sum, row) => sum + row.received, 0
+        );
+    }
+
+    const reportNames = {
+        Student: "Student-wise Report",
+        Monthly: "Monthly Report",
+        Yearly: "Yearly Report",
+        Pending: "Pending Fee Report",
+        Payment: "Payment Report",
+        FeeType: "Fee Type Report"
+    };
+
+    const title = reportNames[type];
+
+    const output = $("reportOutput");
+
+    const summary = `
+        <div class="report-summary">
+            <div class="report-summary-card">
+                <span>Total Fees</span>
+                <strong>${money(totalFees)}</strong>
+            </div>
+            <div class="report-summary-card">
+                <span>Received</span>
+                <strong>${money(totalReceived)}</strong>
+            </div>
+            <div class="report-summary-card">
+                <span>Remaining</span>
+                <strong>${money(totalRemaining)}</strong>
+            </div>
+            <div class="report-summary-card">
+                <span>Advance</span>
+                <strong>${money(totalAdvance)}</strong>
+            </div>
+        </div>
+    `;
+
+    let tableRows = "";
+
+    rows.forEach(row => {
+
+        tableRows += `
+            <tr>
+                <td>${escapeHTML(row.student)}</td>
+                <td>${escapeHTML(row.className)}</td>
+                <td>${escapeHTML(row.feeType)}</td>
+                <td>${escapeHTML(row.period)}</td>
+                <td>${escapeHTML(row.date || "-")}</td>
+                <td>${money(row.amount)}</td>
+                <td>${money(row.received)}</td>
+                <td>${money(row.remaining)}</td>
+                ${type === "Payment"
+                    ? `<td>${escapeHTML(row.mode)}</td>`
+                    : ""}
+            </tr>
+        `;
+    });
+
+    const headers = type === "Payment"
+        ? `<th>Student</th><th>Class</th><th>Type</th>
+           <th>Remarks</th><th>Payment Date</th><th>Amount</th>
+           <th>Received</th><th>Advance</th><th>Mode</th>`
+        : `<th>Student</th><th>Class</th><th>Fee Type</th>
+           <th>Period</th><th>Due Date</th><th>Total Fee</th>
+           <th>Received</th><th>Remaining</th>`;
+
+    output.innerHTML = `
+        <h3 class="report-heading">${title}</h3>
+        <p class="report-note">
+            Generated on ${formatHistoryDate(
+                new Date().toISOString().slice(0, 10)
+            )}
+            · Total Records: ${rows.length}
+        </p>
+
+        ${summary}
+
+        ${rows.length ? `
+            <table class="report-table">
+                <thead><tr>${headers}</tr></thead>
+                <tbody>${tableRows}</tbody>
+            </table>
+        ` : `
+            <p class="empty-message">
+                No records found for this report.
+            </p>
+        `}
+
+        <p class="report-note">
+            This report includes saved fee due and payment records only.
+        </p>
+    `;
+
+    output.dataset.reportTitle = title;
+}
+
+/* Print / Save PDF */
+
+function printHomeTuitionReport() {
+
+    const output = $("reportOutput");
+
+    if (!output.dataset.reportTitle) {
+        showMessage("Please generate a report first.");
+        return;
+    }
+
+    const printWindow = window.open("", "_blank");
+
+    if (!printWindow) {
+        showMessage("Allow pop-ups to print the report.");
+        return;
+    }
+
+    const reportHTML = output.innerHTML;
+
+    printWindow.document.open();
+
+    printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>${escapeHTML(output.dataset.reportTitle)}</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    padding: 25px;
+                    color: #172033;
+                }
+
+                h2, h3 {
+                    color: #1e3a8a;
+                }
+
+                .report-summary {
+                    display: grid;
+                    grid-template-columns: repeat(4, 1fr);
+                    gap: 10px;
+                    margin: 20px 0;
+                }
+
+                .report-summary-card {
+                    border: 1px solid #ddd;
+                    padding: 12px;
+                }
+
+                .report-summary-card span,
+                .report-note {
+                    font-size: 12px;
+                    color: #667085;
+                }
+
+                .report-summary-card strong {
+                    display: block;
+                    margin-top: 8px;
+                }
+
+                .report-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-top: 15px;
+                    font-size: 11px;
+                }
+
+                .report-table th,
+                .report-table td {
+                    border: 1px solid #ccc;
+                    padding: 7px;
+                    text-align: left;
+                }
+
+                .report-table th {
+                    background: #edf1f8;
+                }
+
+                @media print {
+                    body {
+                        padding: 0;
+                    }
+
+                    .report-table tr {
+                        page-break-inside: avoid;
+                    }
+                }
+            </style>
+        </head>
+
+        <body>
+            <h2>ArthaFlow - Home Tuition Manager</h2>
+            ${reportHTML}
+            <script>
+                window.onload = function() {
+                    window.print();
+                };
+            <\/script>
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
+}
+
+/* Report Events */
+
+$("reportType").addEventListener(
+    "change",
+    updateReportFilters
+);
+
+$("generateReportBtn").addEventListener(
+    "click",
+    generateHomeTuitionReport
+);
+
+$("printReportBtn").addEventListener(
+    "click",
+    printHomeTuitionReport
+);
+
 
 /* =====================================
    INITIALIZE
@@ -1549,5 +1949,7 @@ loadStudents();
 renderFeeManagement();
 renderStudentHistory();
 renderMainDashboard();
+updateReportFilters();
+updateReportStudentOptions();
 
 
