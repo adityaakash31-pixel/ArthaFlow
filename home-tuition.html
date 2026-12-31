@@ -139,6 +139,80 @@
 </section>
 
 
+    
+<!-- STEP 5: REPORTS -->
+
+<section class="panel reports-panel">
+
+    <div class="section-heading">
+        <div>
+            <h3>Reports</h3>
+            <p>View, filter and print home tuition financial reports.</p>
+        </div>
+        <button class="primary-btn" id="generateReportBtn">
+            Generate Report
+        </button>
+    </div>
+
+    <div class="report-filters">
+
+        <div>
+            <label>Report Type</label>
+            <select id="reportType">
+                <option value="Student">Student-wise Report</option>
+                <option value="Monthly">Monthly Report</option>
+                <option value="Yearly">Yearly Report</option>
+                <option value="Pending">Pending Fee Report</option>
+                <option value="Payment">Payment Report</option>
+                <option value="FeeType">Fee Type Report</option>
+            </select>
+        </div>
+
+        <div id="reportStudentGroup">
+            <label>Select Student</label>
+            <select id="reportStudent">
+                <option value="">All Students</option>
+            </select>
+        </div>
+
+        <div id="reportMonthGroup">
+            <label>Select Month</label>
+            <input type="month" id="reportMonth">
+        </div>
+
+        <div id="reportYearGroup">
+            <label>Select Year</label>
+            <input type="number" id="reportYear"
+                   min="2000" max="2100" placeholder="2027">
+        </div>
+
+        <div id="reportFeeTypeGroup">
+            <label>Fee Type</label>
+            <select id="reportFeeType">
+                <option value="All">All Fee Types</option>
+                <option value="Monthly">Monthly</option>
+                <option value="Yearly">Yearly</option>
+                <option value="Per Class">Per Class</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="report-actions">
+        <button class="primary-btn" id="printReportBtn">
+            Print / Save PDF
+        </button>
+    </div>
+
+    <div id="reportOutput" class="report-output">
+        <p class="empty-message">
+            Select report details and click Generate Report.
+        </p>
+    </div>
+
+</section>
+
+
     <section class="panel">
         <div class="section-heading">
             <div>
