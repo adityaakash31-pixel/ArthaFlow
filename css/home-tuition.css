@@ -563,3 +563,133 @@ label {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+/* =====================================
+   STEP 4 - MAIN DASHBOARD
+===================================== */
+
+.main-dashboard {
+    margin-top: 20px;
+}
+
+.dashboard-date {
+    color: #667085;
+    font-size: 12px;
+}
+
+.main-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.dashboard-card {
+    padding: 15px;
+    border-radius: 10px;
+    background: #f3f6fc;
+    min-width: 0;
+}
+
+.dashboard-card span {
+    display: block;
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.dashboard-card strong {
+    display: block;
+    margin-top: 9px;
+    font-size: 20px;
+    color: #1e3a8a;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-subheading {
+    margin: 24px 0 12px;
+    font-size: 16px;
+}
+
+.fee-type-dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.fee-type-card {
+    border: 1px solid #e3e8f1;
+    border-radius: 10px;
+    padding: 14px;
+    min-width: 0;
+}
+
+.fee-type-card h4 {
+    margin: 0 0 12px;
+    color: #1e3a8a;
+}
+
+.fee-type-card p {
+    margin: 8px 0;
+    font-size: 13px;
+    color: #667085;
+    overflow-wrap: anywhere;
+}
+
+.fee-type-card strong {
+    color: #172033;
+}
+
+.dashboard-lists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.dashboard-list-panel {
+    border: 1px solid #e3e8f1;
+    border-radius: 10px;
+    padding: 14px;
+    min-width: 0;
+}
+
+.dashboard-list-panel h4 {
+    margin: 0 0 12px;
+}
+
+.dashboard-list-item {
+    padding: 11px 0;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-list-item:last-child {
+    border-bottom: 0;
+}
+
+.dashboard-list-item strong {
+    color: #1e3a8a;
+}
+
+.dashboard-empty {
+    color: #7b8495;
+    font-size: 13px;
+    padding: 12px 0;
+}
+
+@media (max-width: 700px) {
+    .main-dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .fee-type-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-lists {
+        grid-template-columns: 1fr;
+    }
+}
