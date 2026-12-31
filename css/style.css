@@ -1,0 +1,5096 @@
+/* ===========================
+   Phase 94A
+   Premium Color System
+=========================== */
+
+:root{
+
+    --primary:#2563EB;
+    --primary-dark:#1D4ED8;
+
+    --success:#10B981;
+
+    --danger:#EF4444;
+
+    --warning:#F59E0B;
+
+    --background:#F5F7FB;
+
+    --card:#FFFFFF;
+
+    --text:#0F172A;
+
+    --text-light:#64748B;
+
+    --border:#E2E8F0;
+
+    --shadow:0 8px 25px rgba(0,0,0,.08);
+
+    --radius:18px;
+
+}
+
+/* =======================================
+   ArthaFlow Premium
+   Part 1 : Base + Header + Navbar
+======================================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Poppins",Arial,sans-serif;
+}
+
+body{
+background:#0B1220;
+color:var(--text);
+padding:15px;
+}
+
+/* ===============================
+   Premium Header - Phase 94B.1
+=============================== */
+
+.top-header{
+
+background:linear-gradient(
+135deg,
+#111827,
+#1E293B
+);
+
+padding:32px;
+
+border-radius:28px;
+
+text-align:center;
+
+color:#fff;
+
+box-shadow:0 18px 40px rgba(37,99,235,.25);
+
+margin-bottom:25px;
+
+border:1px solid rgba(255,255,255,.15);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.top-header::before{
+
+content:"";
+
+position:absolute;
+
+top:-60px;
+
+right:-60px;
+
+width:180px;
+
+height:180px;
+
+background:rgba(255,255,255,.08);
+
+border-radius:50%;
+
+}
+
+.top-header::after{
+
+content:"";
+
+position:absolute;
+
+bottom:-80px;
+
+left:-60px;
+
+width:220px;
+
+height:220px;
+
+background:rgba(255,255,255,.05);
+
+border-radius:50%;
+
+}
+
+.top-header h1{
+
+font-size:36px;
+
+font-weight:700;
+
+margin-bottom:8px;
+
+position:relative;
+
+z-index:2;
+
+}
+
+.top-header p{
+
+font-size:16px;
+
+opacity:.95;
+
+position:relative;
+
+z-index:2;
+
+}
+
+.premium-banner{
+
+margin-top:20px;
+
+padding:20px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(15px);
+
+border:1px solid rgba(255,255,255,.20);
+
+position:relative;
+
+z-index:2;
+
+}
+
+.premium-banner h2{
+
+font-size:25px;
+
+margin-bottom:8px;
+
+font-weight:700;
+
+}
+
+.premium-banner p{
+
+font-size:15px;
+
+opacity:.95;
+
+}
+
+.header-bottom{
+
+margin-top:20px;
+
+position:relative;
+
+z-index:2;
+
+}
+
+/* Navbar */
+
+.navbar{
+
+display:flex;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+gap:12px;
+
+margin-bottom:25px;
+
+}
+
+.navbar a{
+
+text-decoration:none;
+
+background:white;
+
+color:#2563EB;
+
+padding:12px 18px;
+
+border-radius:14px;
+
+font-weight:600;
+
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+transition:.30s;
+
+}
+
+.navbar a:hover{
+
+background:#2563EB;
+
+color:white;
+
+transform:translateY(-3px);
+
+}
+
+#themeBtn{
+
+background:white;
+
+color:#2563EB;
+
+padding:12px 18px;
+
+border:none;
+
+border-radius:14px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+transition:.30s;
+
+}
+
+#themeBtn:hover{
+
+background:#2563EB;
+
+color:white;
+
+}
+
+/* Notification */
+
+.notification{
+
+position:fixed;
+
+top:20px;
+
+right:20px;
+
+background:#22C55E;
+
+color:white;
+
+padding:14px 22px;
+
+border-radius:14px;
+
+font-weight:bold;
+
+display:none;
+
+z-index:9999;
+
+box-shadow:0 10px 25px rgba(0,0,0,.20);
+
+}
+
+/* Version */
+
+.version{
+
+text-align:center;
+
+font-size:14px;
+
+color:#777;
+
+margin-bottom:15px;
+
+}
+
+/* =======================================
+   ArthaFlow Premium
+   Part 2 : Cards + Dashboard
+======================================= */
+
+/* Dashboard Grid */
+
+.dashboard-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:18px;
+
+margin-top:15px;
+
+}
+
+/* Cards */
+
+.card{
+
+background:var(--card);
+
+border-radius:var(--radius);
+
+padding:22px;
+
+margin-bottom:20px;
+
+box-shadow:var(--shadow);
+
+transition:.35s ease;
+
+border:1px solid var(--border);
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 18px 35px rgba(37,99,235,.15);
+
+}
+
+.card h2{
+
+font-size:22px;
+
+color:#2563EB;
+
+margin-bottom:15px;
+
+}
+
+.card h3{
+
+font-size:18px;
+
+margin-bottom:8px;
+
+color:#444;
+
+}
+
+.card p{
+
+font-size:15px;
+
+line-height:1.6;
+
+color:#555;
+
+}
+
+/* ===============================
+   Premium Summary Cards
+=============================== */
+
+.summary-box{
+
+border-radius:22px;
+
+padding:22px;
+
+text-align:center;
+
+color:#fff;
+
+box-shadow:0 12px 28px rgba(0,0,0,.15);
+
+transition:.35s ease;
+
+position:relative;
+
+overflow:hidden;
+
+border:1px solid rgba(255,255,255,.15);
+
+}
+
+.summary-box::before{
+
+content:"";
+
+position:absolute;
+
+top:-35px;
+
+right:-35px;
+
+width:100px;
+
+height:100px;
+
+background:rgba(255,255,255,.15);
+
+border-radius:50%;
+
+}
+
+.summary-box h3{
+
+color:#fff;
+
+font-size:17px;
+
+font-weight:600;
+
+margin-bottom:12px;
+
+position:relative;
+
+z-index:2;
+
+}
+
+.summary-box h2{
+
+color:#fff;
+
+font-size:30px;
+
+font-weight:700;
+
+position:relative;
+
+z-index:2;
+
+}
+
+.summary-box:hover{
+
+transform:translateY(-6px);
+
+box-shadow:0 18px 35px rgba(0,0,0,.20);
+
+}
+
+/* Premium Colors */
+
+.income-card{
+
+background:linear-gradient(135deg,#16A34A,#22C55E);
+
+}
+
+.expense-card{
+
+background:linear-gradient(135deg,#DC2626,#EF4444);
+
+}
+
+.balance-card{
+
+background:linear-gradient(135deg,#2563EB,#3B82F6);
+
+}
+
+.saving-card{
+
+background:linear-gradient(135deg,#7C3AED,#9333EA);
+
+}
+
+/* Charts */
+
+canvas{
+
+width:100%!important;
+
+max-width:100%;
+
+margin:auto;
+
+display:block;
+
+}
+
+/* Divider */
+
+hr{
+
+border:none;
+
+height:1px;
+
+background:#E5E7EB;
+
+margin:18px 0;
+
+}
+
+    /* =======================================
+   ArthaFlow Premium
+   Part 3 : Buttons + Forms + Tables
+======================================= */
+
+/* ---------- Buttons ---------- */
+
+button{
+
+width:100%;
+
+padding:15px;
+
+margin-top:10px;
+
+border:none;
+
+border-radius:16px;
+
+background:linear-gradient(
+135deg,
+var(--primary),
+var(--primary-dark)
+);
+
+color:#fff;
+
+font-size:15px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.35s ease;
+
+box-shadow:0 10px 20px rgba(37,99,235,.25);
+
+letter-spacing:.3px;
+
+}
+
+button:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 15px 30px rgba(37,99,235,.35);
+
+background:linear-gradient(
+135deg,
+var(--primary-dark),
+var(--primary)
+);
+
+}
+
+button:active{
+
+transform:scale(.96);
+
+}
+
+button:disabled{
+
+opacity:.6;
+
+cursor:not-allowed;
+
+box-shadow:none;
+
+}
+
+/* ---------- Inputs ---------- */
+
+input,
+select,
+textarea{
+
+width:100%;
+
+padding:13px;
+
+margin:10px 0;
+
+border:2px solid #E5E7EB;
+
+border-radius:12px;
+
+font-size:15px;
+
+background:white;
+
+transition:.30s;
+
+outline:none;
+
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+
+border-color:#2563EB;
+
+box-shadow:0 0 0 4px rgba(37,99,235,.15);
+
+}
+
+/* ---------- Labels ---------- */
+
+label{
+
+display:block;
+
+font-size:14px;
+
+font-weight:600;
+
+margin-top:12px;
+
+color:#374151;
+
+}
+
+/* ---------- Tables ---------- */
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-top:15px;
+
+background:white;
+
+border-radius:16px;
+
+overflow:hidden;
+
+box-shadow:0 8px 18px rgba(0,0,0,.08);
+
+}
+
+table th{
+
+background:#2563EB;
+
+color:white;
+
+padding:14px;
+
+font-size:15px;
+
+}
+
+table td{
+
+padding:12px;
+
+border-bottom:1px solid #F1F5F9;
+
+text-align:center;
+
+font-size:14px;
+
+}
+
+table tr:hover{
+
+background:#F8FAFC;
+
+}
+
+/* ---------- Lists ---------- */
+
+ul{
+
+list-style:none;
+
+padding:0;
+
+}
+
+ul li{
+
+padding:12px;
+
+margin:8px 0;
+
+background:#F8FAFC;
+
+border-radius:12px;
+
+border-left:5px solid #2563EB;
+
+    }
+
+/* =======================================
+   ArthaFlow Premium
+   Part 4 : Progress + Footer + Dark Mode
+======================================= */
+
+/* Progress Bar */
+
+.progress{
+
+width:100%;
+
+height:22px;
+
+background:#E5E7EB;
+
+border-radius:30px;
+
+overflow:hidden;
+
+margin-top:12px;
+
+}
+
+.progress-fill{
+
+height:100%;
+
+width:0%;
+
+background:linear-gradient(90deg,#22C55E,#16A34A);
+
+border-radius:30px;
+
+color:white;
+
+font-size:12px;
+
+font-weight:bold;
+
+text-align:center;
+
+line-height:22px;
+
+transition:.6s;
+
+}
+
+/* Notification */
+
+#notificationBox{
+
+background:#FFF7ED;
+
+border-left:6px solid #F59E0B;
+
+padding:15px;
+
+border-radius:14px;
+
+font-weight:600;
+
+}
+
+/* Footer */
+
+.footer{
+
+margin-top:35px;
+
+padding:25px;
+
+text-align:center;
+
+background:linear-gradient(135deg,#2563EB,#4F46E5);
+
+color:white;
+
+border-radius:22px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+
+}
+
+.footer p{
+
+color:white;
+
+margin:6px 0;
+
+}
+
+.footer h3{
+
+margin-bottom:8px;
+
+}
+
+/* Smooth Animation */
+
+.card,
+button,
+.navbar a{
+
+transition:all .30s ease;
+
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#2563EB;
+
+border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#E5E7EB;
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.top-header h1{
+
+font-size:28px;
+
+}
+
+.dashboard-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.navbar{
+
+flex-direction:column;
+
+}
+
+.navbar a{
+
+width:100%;
+
+text-align:center;
+
+}
+
+.card{
+
+padding:18px;
+
+}
+
+button{
+
+font-size:15px;
+
+}
+
+}
+
+/* Dark Mode */
+
+.dark-mode{
+
+background:#0F172A;
+
+color:white;
+
+}
+
+.dark-mode .card{
+
+background:#1E293B;
+
+color:white;
+
+}
+
+.dark-mode .card h2{
+
+color:#60A5FA;
+
+}
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea{
+
+background:#334155;
+
+color:white;
+
+border-color:#475569;
+
+}
+
+.dark-mode table{
+
+background:#1E293B;
+
+color:white;
+
+}
+
+.dark-mode table td{
+
+border-color:#334155;
+
+}
+
+.dark-mode .navbar a{
+
+background:#1E293B;
+
+color:white;
+
+}
+
+.dark-mode .navbar a:hover{
+
+background:#2563EB;
+
+}
+
+.dark-mode .footer{
+
+background:linear-gradient(135deg,#1E3A8A,#312E81);
+
+}
+
+/* =======================================
+   Phase 90A
+   GST Invoice Premium UI
+======================================= */
+
+.gst-container{
+
+max-width:1200px;
+
+margin:auto;
+
+padding:15px;
+
+}
+
+.gst-header{
+
+background:linear-gradient(135deg,#2563EB,#4F46E5);
+
+padding:30px;
+
+border-radius:24px;
+
+text-align:center;
+
+color:white;
+
+margin-bottom:25px;
+
+box-shadow:0 12px 30px rgba(37,99,235,.25);
+
+}
+
+.gst-header h1{
+
+font-size:34px;
+
+font-weight:700;
+
+margin-bottom:8px;
+
+}
+
+.gst-header p{
+
+font-size:16px;
+
+opacity:.95;
+
+}
+
+/* =======================================
+   Phase 90B
+   GST Premium Cards
+======================================= */
+
+.card{
+
+background:#FFFFFF;
+
+border-radius:22px;
+
+padding:24px;
+
+margin-bottom:22px;
+
+border:1px solid rgba(0,0,0,.06);
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+transition:.35s;
+
+}
+
+.card:hover{
+
+transform:translateY(-6px);
+
+box-shadow:0 18px 35px rgba(0,0,0,.15);
+
+}
+
+.card h2{
+
+font-size:22px;
+
+font-weight:700;
+
+color:#2563EB;
+
+margin-bottom:18px;
+
+padding-bottom:10px;
+
+border-bottom:2px solid #EEF4FF;
+
+}
+
+.card h3{
+
+font-size:18px;
+
+color:#374151;
+
+margin-bottom:10px;
+
+}
+
+.card p{
+
+font-size:15px;
+
+line-height:1.7;
+
+color:#555;
+
+}
+
+.card hr{
+
+border:none;
+
+height:1px;
+
+background:#E5E7EB;
+
+margin:18px 0;
+
+}
+
+/* =======================================
+   Phase 90C
+   Premium Inputs
+======================================= */
+
+label{
+
+display:block;
+
+font-size:14px;
+
+font-weight:600;
+
+color:#374151;
+
+margin-top:14px;
+
+margin-bottom:6px;
+
+}
+
+input,
+select,
+textarea{
+
+width:100%;
+
+padding:14px;
+
+margin-bottom:14px;
+
+font-size:15px;
+
+background:#FFFFFF;
+
+border:2px solid #E5E7EB;
+
+border-radius:14px;
+
+outline:none;
+
+transition:.30s;
+
+}
+
+input::placeholder,
+textarea::placeholder{
+
+color:#9CA3AF;
+
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+
+border-color:#2563EB;
+
+box-shadow:0 0 0 4px rgba(37,99,235,.15);
+
+}
+
+textarea{
+
+resize:vertical;
+
+min-height:100px;
+
+}
+
+input[readonly]{
+
+background:#F3F4F6;
+
+font-weight:600;
+
+color:#2563EB;
+
+cursor:not-allowed;
+
+}
+
+/* =======================================
+   Phase 90D
+   Premium Buttons
+======================================= */
+
+button{
+
+width:100%;
+
+padding:14px;
+
+margin-top:10px;
+
+border:none;
+
+border-radius:14px;
+
+background:linear-gradient(135deg,#2563EB,#3B82F6);
+
+color:#FFFFFF;
+
+font-size:15px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:all .30s ease;
+
+box-shadow:0 8px 18px rgba(37,99,235,.25);
+
+}
+
+button:hover{
+
+background:linear-gradient(135deg,#1D4ED8,#2563EB);
+
+transform:translateY(-3px);
+
+box-shadow:0 12px 24px rgba(37,99,235,.35);
+
+}
+
+button:active{
+
+transform:scale(.97);
+
+}
+
+.dashboard-grid button{
+
+margin-top:0;
+
+}
+
+/* Danger Button */
+
+.btn-danger{
+
+background:linear-gradient(135deg,#DC2626,#EF4444);
+
+}
+
+.btn-danger:hover{
+
+background:linear-gradient(135deg,#B91C1C,#DC2626);
+
+}
+
+/* Success Button */
+
+.btn-success{
+
+background:linear-gradient(135deg,#16A34A,#22C55E);
+
+}
+
+.btn-success:hover{
+
+background:linear-gradient(135deg,#15803D,#16A34A);
+
+}
+
+/* =======================================
+   Phase 90E
+   Professional Invoice Preview
+======================================= */
+
+.invoice-preview{
+
+background:#FFFFFF;
+
+border:2px solid #E5E7EB;
+
+border-radius:18px;
+
+padding:30px;
+
+min-height:600px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+overflow:auto;
+
+color:#222;
+
+line-height:1.7;
+
+}
+
+.invoice-preview h1{
+
+font-size:30px;
+
+text-align:center;
+
+color:#2563EB;
+
+margin-bottom:8px;
+
+}
+
+.invoice-preview h2{
+
+font-size:24px;
+
+color:#2563EB;
+
+margin-bottom:12px;
+
+border-bottom:2px solid #E5E7EB;
+
+padding-bottom:8px;
+
+}
+
+.invoice-preview h3{
+
+font-size:18px;
+
+color:#374151;
+
+margin-bottom:10px;
+
+}
+
+.invoice-preview p{
+
+font-size:15px;
+
+margin:6px 0;
+
+color:#444;
+
+}
+
+.invoice-preview table{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-top:20px;
+
+margin-bottom:20px;
+
+}
+
+.invoice-preview table th{
+
+background:#2563EB;
+
+color:#FFFFFF;
+
+padding:12px;
+
+font-size:14px;
+
+}
+
+.invoice-preview table td{
+
+padding:12px;
+
+border:1px solid #E5E7EB;
+
+font-size:14px;
+
+text-align:center;
+
+}
+
+.invoice-preview hr{
+
+border:none;
+
+height:1px;
+
+background:#D1D5DB;
+
+margin:20px 0;
+
+}
+
+.invoice-preview img{
+
+max-width:120px;
+
+max-height:120px;
+
+object-fit:contain;
+
+}
+
+/* =======================================
+   Phase 90F
+   Mobile + Print + PDF
+======================================= */
+
+/* ---------- Mobile ---------- */
+
+@media(max-width:768px){
+
+.gst-header h1{
+
+font-size:26px;
+
+}
+
+.gst-header p{
+
+font-size:14px;
+
+}
+
+.card{
+
+padding:18px;
+
+border-radius:16px;
+
+}
+
+.dashboard-grid{
+
+grid-template-columns:1fr;
+
+gap:12px;
+
+}
+
+.invoice-preview{
+
+padding:18px;
+
+min-height:auto;
+
+}
+
+.invoice-preview table{
+
+display:block;
+
+overflow-x:auto;
+
+white-space:nowrap;
+
+}
+
+button{
+
+font-size:15px;
+
+padding:13px;
+
+}
+
+input,
+select,
+textarea{
+
+font-size:15px;
+
+}
+
+}
+
+/* ---------- Print ---------- */
+
+@media print{
+
+body{
+
+background:#FFFFFF;
+
+padding:0;
+
+}
+
+.gst-header,
+.navbar,
+button,
+#invoiceSearch,
+#invoiceHistory{
+
+display:none !important;
+
+}
+
+.card{
+
+box-shadow:none;
+
+border:none;
+
+margin:0;
+
+padding:0;
+
+}
+
+.invoice-preview{
+
+border:none;
+
+box-shadow:none;
+
+padding:10mm;
+
+width:100%;
+
+}
+
+}
+
+/* ---------- PDF ---------- */
+
+.invoice-preview{
+
+page-break-inside:avoid;
+
+word-break:break-word;
+
+}
+
+table{
+
+page-break-inside:auto;
+
+}
+
+tr{
+
+page-break-inside:avoid;
+
+page-break-after:auto;
+
+}
+
+/* =======================================
+   Phase 90G
+   Company Logo + Stamp + QR Code
+======================================= */
+
+/* Company Logo */
+
+#logoPreview{
+
+display:block;
+
+margin:15px auto;
+
+width:90px;
+
+height:90px;
+
+border-radius:14px;
+
+border:2px solid #2563EB;
+
+object-fit:cover;
+
+background:#FFFFFF;
+
+padding:5px;
+
+box-shadow:0 6px 15px rgba(0,0,0,.10);
+
+}
+
+/* Company Stamp */
+
+#stampPreview{
+
+display:block;
+
+margin:15px auto;
+
+width:120px;
+
+height:120px;
+
+border:2px dashed #2563EB;
+
+border-radius:14px;
+
+object-fit:contain;
+
+background:#FFFFFF;
+
+padding:8px;
+
+box-shadow:0 6px 15px rgba(0,0,0,.10);
+
+}
+
+/* Invoice Stamp */
+
+#invoiceStamp{
+
+max-width:120px;
+
+max-height:120px;
+
+display:block;
+
+margin:auto;
+
+object-fit:contain;
+
+}
+
+/* QR Code */
+
+#invoiceQR{
+
+max-width:120px;
+
+max-height:120px;
+
+display:block;
+
+margin:auto;
+
+object-fit:contain;
+
+}
+
+/* Stamp & QR Box */
+
+.stamp-box,
+.qr-box{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+width:140px;
+
+height:140px;
+
+margin:auto;
+
+border:2px dashed #2563EB;
+
+border-radius:14px;
+
+background:#F8FAFC;
+
+   }
+
+/* =======================================
+   Phase 90H
+   Invoice History + Search
+======================================= */
+
+/* Search Box */
+
+#invoiceSearch{
+
+width:100%;
+
+padding:14px;
+
+margin-bottom:18px;
+
+font-size:15px;
+
+border:2px solid #E5E7EB;
+
+border-radius:14px;
+
+outline:none;
+
+transition:.30s;
+
+}
+
+#invoiceSearch:focus{
+
+border-color:#2563EB;
+
+box-shadow:0 0 0 4px rgba(37,99,235,.15);
+
+}
+
+/* History Card */
+
+.history-card{
+
+background:#FFFFFF;
+
+border:1px solid #E5E7EB;
+
+border-radius:18px;
+
+padding:18px;
+
+margin-bottom:18px;
+
+box-shadow:0 6px 15px rgba(0,0,0,.08);
+
+transition:.30s;
+
+}
+
+.history-card:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 10px 22px rgba(0,0,0,.12);
+
+}
+
+.history-card h3{
+
+color:#2563EB;
+
+margin-bottom:10px;
+
+font-size:18px;
+
+}
+
+.history-card p{
+
+font-size:14px;
+
+margin:5px 0;
+
+color:#555;
+
+}
+
+/* History Buttons */
+
+.history-actions{
+
+display:flex;
+
+gap:10px;
+
+margin-top:15px;
+
+flex-wrap:wrap;
+
+}
+
+.history-actions button{
+
+flex:1;
+
+min-width:120px;
+
+}
+
+/* Empty History */
+
+#invoiceHistory{
+
+min-height:120px;
+
+}
+
+#invoiceHistory p{
+
+text-align:center;
+
+color:#777;
+
+font-size:15px;
+
+}
+
+/* =======================================
+   Phase 90I
+   Payment Section + Footer
+======================================= */
+
+/* Payment Section */
+
+.payment-box{
+
+background:#F8FAFC;
+
+border:2px solid #E5E7EB;
+
+border-radius:18px;
+
+padding:22px;
+
+margin-top:20px;
+
+}
+
+.payment-box h2{
+
+color:#2563EB;
+
+margin-bottom:15px;
+
+}
+
+.payment-box p{
+
+font-size:15px;
+
+margin:8px 0;
+
+color:#444;
+
+}
+
+/* Bank Details */
+
+.bank-details{
+
+background:#FFFFFF;
+
+padding:18px;
+
+border-radius:14px;
+
+border:1px solid #E5E7EB;
+
+margin-top:15px;
+
+box-shadow:0 5px 12px rgba(0,0,0,.06);
+
+}
+
+/* UPI Box */
+
+.upi-box{
+
+text-align:center;
+
+padding:18px;
+
+margin-top:15px;
+
+border:2px dashed #2563EB;
+
+border-radius:16px;
+
+background:#EEF4FF;
+
+}
+
+/* Footer */
+
+.footer{
+
+margin-top:35px;
+
+padding:25px;
+
+text-align:center;
+
+background:linear-gradient(135deg,#2563EB,#4F46E5);
+
+color:#FFFFFF;
+
+border-radius:22px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+}
+
+.footer h3{
+
+margin-bottom:10px;
+
+font-size:20px;
+
+}
+
+.footer p{
+
+margin:6px 0;
+
+font-size:14px;
+
+color:#F3F4F6;
+
+}
+
+.footer a{
+
+color:#FFFFFF;
+
+text-decoration:none;
+
+font-weight:bold;
+
+}
+
+.footer a:hover{
+
+text-decoration:underline;
+
+}
+
+/* =======================================
+   Phase 90J
+   Final Polish + Animations
+======================================= */
+
+/* Smooth Scroll */
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+/* Fade Animation */
+
+.card{
+
+animation:fadeUp .5s ease;
+
+}
+
+@keyframes fadeUp{
+
+0%{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* Better Selection */
+
+::selection{
+
+background:#2563EB;
+
+color:#FFFFFF;
+
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+
+width:8px;
+
+height:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#E5E7EB;
+
+border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#2563EB;
+
+border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+background:#1D4ED8;
+
+}
+
+/* Better Images */
+
+img{
+
+max-width:100%;
+
+height:auto;
+
+}
+
+/* Better Tables */
+
+table th{
+
+position:sticky;
+
+top:0;
+
+z-index:1;
+
+}
+
+/* Button Icons */
+
+button i{
+
+margin-right:6px;
+
+}
+
+/* Card Transition */
+
+.card,
+button,
+input,
+select,
+textarea{
+
+transition:all .30s ease;
+
+}
+
+/* Footer Bottom */
+
+.footer{
+
+margin-bottom:20px;
+
+}
+
+/* Print Safety */
+
+@page{
+
+size:A4;
+
+margin:10mm;
+
+}
+
+.brandLogo{
+
+font-size:22px;
+
+font-weight:bold;
+
+color:#FFD700;
+
+margin-right:20px;
+
+white-space:nowrap;
+
+text-shadow:0 0 8px rgba(255,215,0,.35);
+
+}
+
+.brandLink{
+
+text-decoration:none;
+
+color:#FFD700;
+
+font-size:22px;
+
+font-weight:bold;
+
+transition:0.3s;
+
+}
+
+.brandLink:hover{
+
+color:#ffffff;
+
+transform:scale(1.05);
+
+}
+
+.brandLogo{
+
+animation: logoGlow 2s infinite alternate;
+
+}
+
+@keyframes logoGlow{
+
+0%{
+
+transform: scale(1);
+
+filter: drop-shadow(0 0 3px gold);
+
+}
+
+100%{
+
+transform: scale(1.08);
+
+filter: drop-shadow(0 0 12px gold);
+
+}
+
+}
+
+.brandTitle{
+
+font-size:22px;
+
+font-weight:bold;
+
+color:#FFD700;
+
+}
+
+.brandTagline{
+
+font-size:11px;
+
+color:#E3F2FD;
+
+margin-top:2px;
+
+}
+
+.brandVersion{
+
+font-size:10px;
+
+color:#BDBDBD;
+
+}
+
+/* ===============================
+   Phase 94B.3
+   Summary Grid
+=============================== */
+
+.summary-grid{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:16px;
+
+margin-top:15px;
+
+}
+
+@media(max-width:768px){
+
+.summary-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+/* ===============================
+   Phase 94B.4
+   Dashboard Layout
+=============================== */
+
+.dashboard-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+
+gap:20px;
+
+align-items:start;
+
+margin-top:20px;
+
+}
+
+.card{
+
+height:100%;
+
+}
+
+.card h2{
+
+margin-bottom:18px;
+
+font-size:24px;
+
+font-weight:700;
+
+color:var(--text);
+
+}
+
+@media(max-width:768px){
+
+.dashboard-grid{
+
+grid-template-columns:1fr;
+
+gap:16px;
+
+}
+
+}
+
+/* ===============================
+   Phase 94B.5
+   Premium Animations
+=============================== */
+
+/* Page Fade Animation */
+
+body{
+
+animation:pageFade .5s ease;
+
+}
+
+/* Card Animation */
+
+.card{
+
+animation:cardFade .6s ease;
+
+}
+
+/* Summary Card Animation */
+
+.summary-box{
+
+animation:cardUp .5s ease;
+
+}
+
+/* Smooth Hover */
+
+.card:hover{
+
+transition:.35s ease;
+
+}
+
+/* Keyframes */
+
+@keyframes pageFade{
+
+0%{
+
+opacity:0;
+
+}
+
+100%{
+
+opacity:1;
+
+}
+
+}
+
+@keyframes cardFade{
+
+0%{
+
+opacity:0;
+
+transform:translateY(25px);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+@keyframes cardUp{
+
+0%{
+
+opacity:0;
+
+transform:translateY(15px);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ===========================
+Login Logo
+Step 93H.2
+=========================== */
+
+.loginLogo{
+
+text-align:center;
+
+margin-bottom:25px;
+
+}
+
+.brandLogo{
+
+width:110px;
+
+height:110px;
+
+object-fit:contain;
+
+margin-bottom:12px;
+
+}
+
+.loginLogo h1{
+
+font-size:34px;
+
+font-weight:700;
+
+color:var(--primary);
+
+margin-bottom:6px;
+
+}
+
+.loginLogo p{
+
+font-size:15px;
+
+color:#666;
+
+}
+
+/* ===========================
+Splash Logo
+Step 93H.3
+=========================== */
+
+.splash-logo{
+
+width:140px;
+
+height:140px;
+
+object-fit:contain;
+
+margin-bottom:20px;
+
+animation:logoZoom 1s ease;
+
+}
+
+@keyframes logoZoom{
+
+0%{
+
+opacity:0;
+
+transform:scale(.5);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+
+/* ===============================
+Step 93H.4
+Dashboard Header Logo
+=============================== */
+
+./* ===============================
+Header Brand
+=============================== */
+
+.header-brand{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+margin-bottom:20px;
+
+}
+
+.header-logo{
+
+width:500px;
+
+height:auto;
+
+display:block;
+
+object-fit:contain;
+
+}
+
+/* यदि Header Logo में ही Text है तो
+   नीचे वाला हिस्सा हटाया जा सकता है */
+
+.header-text{
+
+display:none;
+
+}
+
+/* ===============================
+Delete Product Button
+=============================== */
+
+.deleteBtn{
+
+background:#EF4444;
+
+color:#fff;
+
+border:none;
+
+padding:8px 12px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+font-size:16px;
+
+font-weight:bold;
+
+transition:.3s;
+
+}
+
+.deleteBtn:hover{
+
+background:#DC2626;
+
+transform:scale(1.05);
+
+box-shadow:0 4px 12px rgba(239,68,68,.35);
+
+}
+
+/* ===============================
+Invoice Preview
+=============================== */
+
+#invoicePreview{
+
+background:#ffffff;
+
+border:2px solid #2563EB;
+
+border-radius:12px;
+
+padding:20px;
+
+margin-top:20px;
+
+box-shadow:0 4px 12px rgba(0,0,0,0.10);
+
+overflow-x:auto;
+
+}
+
+#invoicePreview table{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-top:10px;
+
+}
+
+#invoicePreview th{
+
+background:#2563EB;
+
+color:white;
+
+padding:10px;
+
+}
+
+#invoicePreview td{
+
+padding:8px;
+
+text-align:center;
+
+border:1px solid #ddd;
+
+}
+
+#invoicePreview h2{
+
+color:#2563EB;
+
+margin-bottom:10px;
+
+}
+
+#invoicePreview h3{
+
+margin-top:15px;
+
+color:#111827;
+
+}
+
+#invoicePreview hr{
+
+margin:15px 0;
+
+}
+
+/* ==========================================
+   PRINT STYLE - ARTHAFLOW
+   Full Color + Logo + Clean Report
+   ========================================== */
+
+@media print {
+
+    /* Full colour printing */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    html,
+    body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* ==============================
+       HIDE UNNECESSARY ITEMS
+       ============================== */
+
+    .navbar,
+    .footer,
+    button,
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select {
+        display: none !important;
+    }
+
+    /* Hide Add Income / Add Expense card */
+    .card:has(#category),
+    .card:has(#expenseCategory) {
+        display: none !important;
+    }
+
+    /* ==============================
+       HEADER + LOGO
+       ============================== */
+
+    .top-header {
+        display: flex !important;
+        visibility: visible !important;
+        width: 100% !important;
+        margin-bottom: 20px !important;
+        padding: 15px !important;
+        background: linear-gradient(
+            135deg,
+            #2563eb,
+            #4f46e5
+        ) !important;
+
+        color: white !important;
+
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .header-brand,
+    .header-logo,
+    .premium-banner {
+        visibility: visible !important;
+    }
+
+    .header-logo {
+        max-width: 120px !important;
+        max-height: 70px !important;
+    }
+
+    /* ==============================
+       PAGE CONTENT
+       ============================== */
+
+    h1,
+    h2,
+    p,
+    .card,
+    ul,
+    li,
+    canvas {
+        visibility: visible !important;
+    }
+
+    /* ==============================
+       CARDS
+       ============================== */
+
+    .card {
+        background: #ffffff !important;
+        color: #111111 !important;
+
+        border: 1px solid #dddddd !important;
+
+        box-shadow: none !important;
+
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    /* ==============================
+       HISTORY
+       ============================== */
+
+    #incomeList,
+    #expenseList {
+        display: block !important;
+        visibility: visible !important;
+    }
+
+    #incomeList li,
+    #expenseList li {
+        display: block !important;
+        visibility: visible !important;
+
+        color: #111111 !important;
+
+        border-bottom: 1px solid #ddd !important;
+
+        padding: 8px !important;
+    }
+
+    /* Hide Edit/Delete buttons inside history */
+    #incomeList button,
+    #expenseList button {
+        display: none !important;
+    }
+
+    /* ==============================
+       CHART
+       ============================== */
+
+    #incomeChart,
+    #expenseChart {
+        max-width: 100% !important;
+        height: 280px !important;
+    }
+
+    /* ==============================
+       PAGE SIZE
+       ============================== */
+
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+}
+
+/* ==========================================
+   ArthaFlow Profile Photo
+   Step 15B
+   ========================================== */
+
+.profile-photo-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:20px 0 25px;
+}
+
+.profile-photo{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #3B82F6;
+    background:#ffffff;
+    box-shadow:0 6px 18px rgba(0,0,0,0.20);
+}
+
+/* ==========================================
+   INCOME CHART
+========================================== */
+
+#incomeChart {
+    width: 100% !important;
+    height: 320px !important;
+    max-height: 320px;
+}
+
+/* ==========================================
+   EXPENSE CHART SIZE
+   ========================================== */
+
+.expense-chart-card {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.expense-chart-container {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    max-height: 280px;
+}
+
+.expense-chart-container canvas {
+    width: 100% !important;
+    height: 280px !important;
+    max-height: 280px !important;
+}
+@media (max-width: 600px) {
+
+    .expense-chart-container {
+        height: 230px;
+        max-height: 230px;
+    }
+
+    .expense-chart-container canvas {
+        height: 230px !important;
+        max-height: 230px !important;
+    }
+
+}
+
+/* ==========================================
+   ARTHAFLOW FINAL THEME FIX — STEP 1
+   Light + Dark Mode Readability
+========================================== */
+
+/* ---------- LIGHT MODE ---------- */
+
+:root{
+    --background:#F5F7FB;
+    --card:#FFFFFF;
+    --text:#0F172A;
+    --text-light:#64748B;
+    --border:#E2E8F0;
+    --input-bg:#FFFFFF;
+    --table-bg:#FFFFFF;
+    --table-text:#0F172A;
+}
+
+
+/* Main page */
+
+body{
+    background:var(--background);
+    color:var(--text);
+}
+
+
+/* Cards */
+
+.card,
+.profile-card,
+.summary-card,
+.stat-card,
+.settings-card,
+.report-card,
+.dashboard-card{
+    color:var(--text);
+}
+
+
+/* Headings */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+    color:var(--text);
+}
+
+
+/* Normal text */
+
+p,
+span,
+label,
+small{
+    color:var(--text);
+}
+
+
+/* Secondary text */
+
+.text-muted,
+.muted,
+.subtitle,
+.description{
+    color:var(--text-light);
+}
+
+
+/* Inputs */
+
+input,
+select,
+textarea{
+    background:var(--input-bg);
+    color:var(--text);
+    border-color:var(--border);
+}
+
+
+/* Input placeholder */
+
+input::placeholder,
+textarea::placeholder{
+    color:#94A3B8;
+}
+
+
+/* Tables */
+
+table{
+    background:var(--table-bg);
+    color:var(--table-text);
+}
+
+table th{
+    color:inherit;
+}
+
+table td{
+    color:inherit;
+    border-color:var(--border);
+}
+
+
+/* ---------- DARK MODE ---------- */
+
+.dark-mode{
+    --background:#0B1220;
+    --card:#111827;
+    --text:#F8FAFC;
+    --text-light:#CBD5E1;
+    --border:#334155;
+    --input-bg:#1E293B;
+    --table-bg:#111827;
+    --table-text:#F8FAFC;
+
+    background:var(--background);
+    color:var(--text);
+}
+
+
+/* Dark cards */
+
+.dark-mode .card,
+.dark-mode .profile-card,
+.dark-mode .summary-card,
+.dark-mode .stat-card,
+.dark-mode .settings-card,
+.dark-mode .report-card,
+.dark-mode .dashboard-card{
+    background:var(--card);
+    color:var(--text);
+    border-color:var(--border);
+}
+
+
+/* Dark headings */
+
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode h4,
+.dark-mode h5,
+.dark-mode h6{
+    color:var(--text);
+}
+
+
+/* Dark normal text */
+
+.dark-mode p,
+.dark-mode span,
+.dark-mode label,
+.dark-mode small{
+    color:var(--text);
+}
+
+
+/* Dark secondary text */
+
+.dark-mode .text-muted,
+.dark-mode .muted,
+.dark-mode .subtitle,
+.dark-mode .description{
+    color:var(--text-light);
+}
+
+
+/* Dark inputs */
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea{
+    background:var(--input-bg);
+    color:var(--text);
+    border-color:var(--border);
+}
+
+
+/* Dark placeholders */
+
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder{
+    color:#94A3B8;
+}
+
+
+/* Dark tables */
+
+.dark-mode table{
+    background:var(--table-bg);
+    color:var(--table-text);
+}
+
+.dark-mode table th,
+.dark-mode table td{
+    color:var(--table-text);
+    border-color:var(--border);
+}
+
+
+/* Dark navbar */
+
+.dark-mode .navbar a{
+    color:#F8FAFC;
+}
+
+
+/* Links */
+
+a{
+    color:#2563EB;
+}
+
+.dark-mode a{
+    color:#60A5FA;
+}
+
+
+/* Buttons */
+
+button{
+    color:#FFFFFF;
+}
+
+
+/* Disabled buttons */
+
+button:disabled{
+    opacity:.6;
+}
+
+
+/* ==========================================
+   Prevent common light/dark text clashes
+========================================== */
+
+.dark-mode .white-text{
+    color:#FFFFFF !important;
+}
+
+.dark-mode .black-text{
+    color:#F8FAFC !important;
+}
+
+.dark-mode .text-dark{
+    color:#F8FAFC !important;
+}
+
+.dark-mode .text-light{
+    color:#CBD5E1 !important;
+}
+
+/* ==========================================
+   ARTHAFLOW FINAL PREMIUM HEADER
+   STEP 2 — LOGO
+========================================== */
+
+/* Main Header */
+
+.top-header{
+    padding:28px 20px 30px !important;
+    border-radius:28px !important;
+    position:relative;
+    overflow:hidden;
+}
+
+
+/* Logo container */
+
+.header-brand{
+    width:100%;
+    display:flex !important;
+    justify-content:center !important;
+    align-items:center !important;
+    margin-bottom:18px !important;
+    position:relative;
+    z-index:5;
+}
+
+
+/* Main ArthaFlow Logo */
+
+.header-logo{
+    width:min(420px, 82vw) !important;
+    max-width:420px !important;
+    height:auto !important;
+    max-height:none !important;
+    object-fit:contain !important;
+    display:block !important;
+
+    filter:
+        drop-shadow(0 8px 18px rgba(0,0,0,.28));
+
+    transition:
+        transform .25s ease,
+        filter .25s ease;
+}
+
+
+/* Small hover effect */
+
+.header-logo:hover{
+    transform:scale(1.03);
+    filter:
+        drop-shadow(0 12px 25px rgba(37,99,235,.35));
+}
+
+
+/* Header title */
+
+.top-header h1{
+    font-size:34px !important;
+    font-weight:800 !important;
+    letter-spacing:.3px;
+    position:relative;
+    z-index:5;
+}
+
+
+/* Header subtitle */
+
+.top-header p{
+    font-size:15px !important;
+    position:relative;
+    z-index:5;
+}
+
+
+/* Premium glass banner */
+
+.premium-banner{
+    position:relative;
+    z-index:5;
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+}
+
+
+/* ==========================================
+   MOBILE LOGO
+========================================== */
+
+@media(max-width:768px){
+
+    .top-header{
+        padding:22px 14px 25px !important;
+        border-radius:24px !important;
+    }
+
+    .header-brand{
+        margin-bottom:14px !important;
+    }
+
+    .header-logo{
+        width:min(330px, 82vw) !important;
+        max-width:330px !important;
+    }
+
+    .top-header h1{
+        font-size:28px !important;
+    }
+
+    .top-header p{
+        font-size:14px !important;
+    }
+
+}
+
+
+/* ==========================================
+   VERY SMALL MOBILE
+========================================== */
+
+@media(max-width:380px){
+
+    .header-logo{
+        width:280px !important;
+        max-width:78vw !important;
+    }
+
+    .top-header h1{
+        font-size:25px !important;
+    }
+
+}
+
+/* =========================================================
+   ARTHAFLOW FINAL THEME SYSTEM
+   STEP 3 — LIGHT + DARK MODE CONTRAST FIX
+========================================================= */
+
+
+/* =========================================================
+   LIGHT MODE
+========================================================= */
+
+body:not(.dark-mode){
+
+    background:#F4F7FC !important;
+
+    color:#0F172A !important;
+
+}
+
+
+/* Main cards */
+
+body:not(.dark-mode) .card{
+
+    background:#FFFFFF !important;
+
+    color:#0F172A !important;
+
+    border:1px solid #E2E8F0 !important;
+
+    box-shadow:
+        0 10px 30px rgba(15,23,42,.08);
+
+}
+
+
+/* Card headings */
+
+body:not(.dark-mode) .card h2{
+
+    color:#0F172A !important;
+
+}
+
+
+/* Card sub headings */
+
+body:not(.dark-mode) .card h3{
+
+    color:#334155 !important;
+
+}
+
+
+/* Card paragraphs */
+
+body:not(.dark-mode) .card p{
+
+    color:#475569 !important;
+
+}
+
+
+/* Navbar */
+
+body:not(.dark-mode) .navbar a{
+
+    background:#FFFFFF !important;
+
+    color:#1D4ED8 !important;
+
+    border:1px solid #E2E8F0 !important;
+
+    box-shadow:
+        0 5px 15px rgba(15,23,42,.08);
+
+}
+
+
+/* Navbar hover */
+
+body:not(.dark-mode) .navbar a:hover{
+
+    background:#2563EB !important;
+
+    color:#FFFFFF !important;
+
+}
+
+
+/* Theme button */
+
+body:not(.dark-mode) #themeBtn{
+
+    background:#FFFFFF !important;
+
+    color:#1D4ED8 !important;
+
+    border:1px solid #D7E0EF !important;
+
+}
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+body.dark-mode{
+
+    background:#080F1D !important;
+
+    color:#F8FAFC !important;
+
+}
+
+
+/* Dark cards */
+
+body.dark-mode .card{
+
+    background:#111827 !important;
+
+    color:#F8FAFC !important;
+
+    border:1px solid #263449 !important;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.28);
+
+}
+
+
+/* Dark headings */
+
+body.dark-mode .card h2{
+
+    color:#60A5FA !important;
+
+}
+
+
+/* Dark sub headings */
+
+body.dark-mode .card h3{
+
+    color:#E2E8F0 !important;
+
+}
+
+
+/* Dark paragraphs */
+
+body.dark-mode .card p{
+
+    color:#CBD5E1 !important;
+
+}
+
+
+/* Dark navbar */
+
+body.dark-mode .navbar a{
+
+    background:#182235 !important;
+
+    color:#F8FAFC !important;
+
+    border:1px solid #2B3A52 !important;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.25);
+
+}
+
+
+/* Dark navbar hover */
+
+body.dark-mode .navbar a:hover{
+
+    background:#2563EB !important;
+
+    color:#FFFFFF !important;
+
+}
+
+
+/* Dark theme button */
+
+body.dark-mode #themeBtn{
+
+    background:#2563EB !important;
+
+    color:#FFFFFF !important;
+
+    border:1px solid #3B82F6 !important;
+
+}
+
+
+/* =========================================================
+   INPUT / SELECT / TEXTAREA
+========================================================= */
+
+
+/* Light */
+
+body:not(.dark-mode) input,
+body:not(.dark-mode) select,
+body:not(.dark-mode) textarea{
+
+    background:#FFFFFF !important;
+
+    color:#0F172A !important;
+
+    border:1px solid #CBD5E1 !important;
+
+}
+
+
+/* Light placeholder */
+
+body:not(.dark-mode) input::placeholder,
+body:not(.dark-mode) textarea::placeholder{
+
+    color:#94A3B8 !important;
+
+}
+
+
+/* Dark */
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea{
+
+    background:#1E293B !important;
+
+    color:#F8FAFC !important;
+
+    border:1px solid #475569 !important;
+
+}
+
+
+/* Dark placeholder */
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder{
+
+    color:#94A3B8 !important;
+
+}
+
+
+/* =========================================================
+   TABLES
+========================================================= */
+
+
+/* Light table */
+
+body:not(.dark-mode) table{
+
+    background:#FFFFFF !important;
+
+    color:#0F172A !important;
+
+    border-color:#E2E8F0 !important;
+
+}
+
+
+/* Dark table */
+
+body.dark-mode table{
+
+    background:#111827 !important;
+
+    color:#F8FAFC !important;
+
+    border-color:#334155 !important;
+
+}
+
+
+/* Dark table cells */
+
+body.dark-mode table td,
+body.dark-mode table th{
+
+    color:#F8FAFC !important;
+
+    border-color:#334155 !important;
+
+}
+
+
+/* Light table cells */
+
+body:not(.dark-mode) table td,
+body:not(.dark-mode) table th{
+
+    color:#0F172A !important;
+
+    border-color:#E2E8F0 !important;
+
+}
+
+
+/* =========================================================
+   GENERAL TEXT SAFETY
+========================================================= */
+
+
+/* Light mode */
+
+body:not(.dark-mode) .text-light{
+
+    color:#64748B !important;
+
+}
+
+
+/* Dark mode */
+
+body.dark-mode .text-light{
+
+    color:#CBD5E1 !important;
+
+}
+
+
+/* =========================================================
+   DASHBOARD CARD TITLES
+========================================================= */
+
+body:not(.dark-mode) .card strong{
+
+    color:#0F172A !important;
+
+}
+
+body.dark-mode .card strong{
+
+    color:#F8FAFC !important;
+
+}
+
+
+/* =========================================================
+   LINKS
+========================================================= */
+
+body:not(.dark-mode) a{
+
+    color:#2563EB;
+
+}
+
+
+body.dark-mode a{
+
+    color:#60A5FA;
+
+}
+
+
+/* =========================================================
+   MOBILE THEME
+========================================================= */
+
+@media(max-width:768px){
+
+    body{
+
+        padding:10px !important;
+
+    }
+
+    body:not(.dark-mode) .card{
+
+        box-shadow:
+            0 7px 22px rgba(15,23,42,.07);
+
+    }
+
+    body.dark-mode .card{
+
+        box-shadow:
+            0 8px 24px rgba(0,0,0,.30);
+
+    }
+
+}
+
+/* ==========================================
+   ARTHAFLOW - PREMIUM LOGIN PAGE
+   ========================================== */
+
+.login-page{
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:25px 16px;
+    background:
+        radial-gradient(circle at top left, rgba(37,99,235,.22), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(16,185,129,.15), transparent 35%),
+        #07111f;
+}
+
+.login-card{
+    width:100%;
+    max-width:430px;
+    padding:30px 24px;
+    border-radius:26px;
+    background:rgba(17,29,49,.94);
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 25px 70px rgba(0,0,0,.45);
+    text-align:center;
+}
+
+.brand{
+    margin-bottom:24px;
+}
+
+.brand-logo{
+    width:180px;
+    height:auto;
+    max-height:120px;
+    object-fit:contain;
+    display:block;
+    margin:0 auto 12px;
+}
+
+.brand h1{
+    font-size:30px;
+    margin:0;
+    color:#ffffff;
+}
+
+.brand p{
+    margin:6px 0 0;
+    color:#94a3b8;
+    font-size:13px;
+}
+
+.welcome h2{
+    margin:0 0 7px;
+    color:#ffffff;
+    font-size:22px;
+}
+
+.welcome p{
+    margin:0 0 24px;
+    color:#94a3b8;
+    font-size:14px;
+}
+
+.input-group{
+    text-align:left;
+    margin-bottom:16px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:7px;
+    color:#cbd5e1;
+    font-size:13px;
+    font-weight:600;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px 15px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.12);
+    background:#1e2d43;
+    color:#ffffff;
+    outline:none;
+    font-size:15px;
+}
+
+.input-group input::placeholder{
+    color:#7f8da3;
+}
+
+.input-group input:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.18);
+}
+
+.forgot-row{
+    text-align:right;
+    margin:4px 0 18px;
+}
+
+.forgot-row a{
+    color:#60a5fa;
+    text-decoration:none;
+    font-size:13px;
+}
+
+#loginBtn,
+#googleLoginBtn,
+.create-btn{
+    width:100%;
+    min-height:48px;
+    border:none;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+#loginBtn{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:#ffffff;
+    box-shadow:0 8px 22px rgba(37,99,235,.25);
+}
+
+#loginBtn:hover{
+    transform:translateY(-1px);
+}
+
+.divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:23px 0;
+    color:#64748b;
+    font-size:12px;
+}
+
+.divider::before,
+.divider::after{
+    content:"";
+    height:1px;
+    flex:1;
+    background:rgba(255,255,255,.12);
+}
+
+#googleLoginBtn{
+    background:#ffffff;
+    color:#1f2937;
+}
+
+.create-section{
+    margin-top:24px;
+}
+
+.create-section p{
+    color:#94a3b8;
+    font-size:13px;
+    margin-bottom:10px;
+}
+
+.create-btn{
+    background:rgba(255,255,255,.07);
+    color:#ffffff;
+    border:1px solid rgba(255,255,255,.12);
+}
+
+.login-footer{
+    margin-top:24px;
+    padding-top:17px;
+    border-top:1px solid rgba(255,255,255,.09);
+    color:#60a5fa;
+    font-size:13px;
+}
+
+.login-footer small{
+    display:block;
+    margin-top:5px;
+    color:#64748b;
+    font-size:11px;
+}
+
+
+/* Mobile */
+
+@media(max-width:480px){
+
+    .login-page{
+        padding:18px 12px;
+    }
+
+    .login-card{
+        padding:25px 18px;
+        border-radius:22px;
+    }
+
+    .brand-logo{
+        width:165px;
+        max-height:110px;
+    }
+
+    .brand h1{
+        font-size:27px;
+    }
+
+}
+
+/* ==========================================
+   ARTHAFLOW - PREMIUM PIN PAGE
+   ========================================== */
+
+.pin-page{
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(37,99,235,.22),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(16,185,129,.12),
+            transparent 35%
+        ),
+        #07111f;
+}
+
+.pin-card{
+    width:100%;
+    max-width:400px;
+    padding:32px 25px;
+    border-radius:26px;
+    text-align:center;
+
+    background:rgba(17,29,49,.94);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.45);
+
+    backdrop-filter:blur(15px);
+}
+
+.pin-logo{
+    width:165px;
+    height:auto;
+    max-height:110px;
+    object-fit:contain;
+    display:block;
+    margin:0 auto 10px;
+}
+
+.pin-card h1{
+    margin:0 0 22px;
+    font-size:28px;
+    color:#ffffff;
+}
+
+.pin-card h2{
+    margin:0 0 10px;
+    font-size:22px;
+    color:#ffffff;
+}
+
+.pin-card p{
+    margin:0 auto 25px;
+    max-width:320px;
+    color:#94a3b8;
+    font-size:14px;
+    line-height:1.6;
+}
+
+#newPin{
+    width:100%;
+    padding:15px;
+
+    border-radius:13px;
+
+    border:1px solid rgba(255,255,255,.13);
+
+    background:#1e2d43;
+
+    color:#ffffff;
+
+    outline:none;
+
+    text-align:center;
+
+    letter-spacing:5px;
+
+    font-size:19px;
+
+    margin-bottom:16px;
+}
+
+#newPin::placeholder{
+    letter-spacing:0;
+    color:#7f8da3;
+}
+
+#newPin:focus{
+    border-color:#2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37,99,235,.16);
+}
+
+.pin-card button{
+    width:100%;
+
+    min-height:50px;
+
+    border:0;
+
+    border-radius:13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+
+    color:#ffffff;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 8px 22px rgba(37,99,235,.25);
+}
+
+.pin-footer{
+    margin-top:22px;
+
+    padding-top:16px;
+
+    border-top:
+        1px solid rgba(255,255,255,.08);
+
+    color:#64748b;
+
+    font-size:11px;
+}
+
+@media(max-width:480px){
+
+    .pin-page{
+        padding:15px 12px;
+    }
+
+    .pin-card{
+        padding:28px 18px;
+        border-radius:22px;
+    }
+
+    .pin-logo{
+        width:150px;
+    }
+
+}
+
+/* PIN PAGE - FORCE DARK THEME */
+
+.pin-page .pin-card{
+    background:#111d31 !important;
+    color:#ffffff !important;
+}
+
+.pin-page .pin-card h1,
+.pin-page .pin-card h2,
+.pin-page .pin-card p{
+    color:#ffffff !important;
+}
+
+.pin-page #newPin{
+    background:#1e2d43 !important;
+    color:#ffffff !important;
+    border:1px solid #475569 !important;
+}
+
+.pin-page #newPin::placeholder{
+    color:#94a3b8 !important;
+}
+
+.pin-page .pin-footer{
+    color:#94a3b8 !important;
+}
+
+/* =========================================================
+   ARTHAFLOW DASHBOARD - FINAL UI POLISH
+   Step 6A
+   ========================================================= */
+
+/* ---------- MAIN THEME ---------- */
+
+body{
+    background:#F4F7FB;
+    color:#0F172A;
+    min-height:100vh;
+}
+
+/* ---------- BIG ARTHAFLOW LOGO ---------- */
+
+.header-brand{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.header-logo{
+    width:280px !important;
+    max-width:90vw !important;
+    height:auto !important;
+    max-height:150px;
+    object-fit:contain;
+    display:block;
+    filter:drop-shadow(0 10px 22px rgba(0,0,0,.25));
+}
+
+/* ---------- HEADER ---------- */
+
+.top-header{
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(59,130,246,.35),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(139,92,246,.30),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #0F172A,
+            #172554,
+            #1E1B4B
+        ) !important;
+
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 20px 50px rgba(15,23,42,.22);
+}
+
+/* ---------- PREMIUM BANNER ---------- */
+
+.premium-banner{
+    background:rgba(255,255,255,.10) !important;
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.08),
+        0 12px 30px rgba(0,0,0,.12);
+}
+
+/* ---------- NAVIGATION ---------- */
+
+.navbar a,
+#themeBtn{
+    background:#FFFFFF !important;
+    color:#0F172A !important;
+    border:1px solid #E2E8F0;
+}
+
+.navbar a:hover,
+#themeBtn:hover{
+    background:#2563EB !important;
+    color:#FFFFFF !important;
+    border-color:#2563EB;
+}
+
+/* ---------- CARDS ---------- */
+
+.card{
+    background:#FFFFFF !important;
+    color:#0F172A !important;
+
+    border:1px solid #E2E8F0 !important;
+
+    box-shadow:
+        0 8px 30px rgba(15,23,42,.07);
+
+    border-radius:22px;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:
+        0 18px 40px rgba(37,99,235,.13);
+}
+
+.card h2{
+    color:#0F172A !important;
+}
+
+.card h3{
+    color:#334155 !important;
+}
+
+.card p{
+    color:#475569 !important;
+}
+
+/* ---------- SUMMARY ---------- */
+
+.summary-box h3,
+.summary-box h2{
+    color:#FFFFFF !important;
+}
+
+/* ---------- QUICK ACTION / TOOL BUTTONS ---------- */
+
+.dashboard-grid > .card .dashboard-grid button{
+    min-height:54px;
+}
+
+.dashboard-grid button{
+    border-radius:15px;
+    font-weight:700;
+}
+
+/* ---------- MONTHLY SUMMARY ---------- */
+
+.card b{
+    color:#2563EB;
+}
+
+/* ---------- NOTIFICATION ---------- */
+
+#notificationBox{
+    color:#92400E !important;
+    background:#FFF7ED !important;
+    border-left:6px solid #F59E0B !important;
+}
+
+/* ---------- FOOTER ---------- */
+
+.footer{
+    background:
+        linear-gradient(
+            135deg,
+            #1D4ED8,
+            #4338CA,
+            #6D28D9
+        ) !important;
+
+    color:#FFFFFF !important;
+}
+
+.footer h2,
+.footer p,
+.footer span,
+.footer b{
+    color:#FFFFFF !important;
+}
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+body.dark-mode{
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(37,99,235,.12),
+            transparent 30%
+        ),
+        #020617 !important;
+
+    color:#F8FAFC !important;
+}
+
+/* Header remains premium */
+
+body.dark-mode .top-header{
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(59,130,246,.25),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(139,92,246,.22),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #020617,
+            #0F172A,
+            #172554
+        ) !important;
+}
+
+/* Navigation */
+
+body.dark-mode .navbar a,
+body.dark-mode #themeBtn{
+    background:#111827 !important;
+    color:#F8FAFC !important;
+    border-color:#334155 !important;
+}
+
+body.dark-mode .navbar a:hover,
+body.dark-mode #themeBtn:hover{
+    background:#2563EB !important;
+    color:#FFFFFF !important;
+}
+
+/* Cards */
+
+body.dark-mode .card{
+    background:#111827 !important;
+    color:#F8FAFC !important;
+    border-color:#263449 !important;
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,.28);
+}
+
+body.dark-mode .card h2{
+    color:#F8FAFC !important;
+}
+
+body.dark-mode .card h3{
+    color:#E2E8F0 !important;
+}
+
+body.dark-mode .card p{
+    color:#CBD5E1 !important;
+}
+
+/* Monthly values */
+
+body.dark-mode .card b{
+    color:#60A5FA !important;
+}
+
+/* Notification */
+
+body.dark-mode #notificationBox{
+    background:#422006 !important;
+    color:#FDE68A !important;
+    border-left-color:#F59E0B !important;
+}
+
+/* Footer */
+
+body.dark-mode .footer{
+    background:
+        linear-gradient(
+            135deg,
+            #172554,
+            #312E81,
+            #4C1D95
+        ) !important;
+}
+
+/* ---------- MOBILE ---------- */
+
+@media(max-width:768px){
+
+    body{
+        padding:10px !important;
+    }
+
+    .top-header{
+        padding:22px 15px !important;
+        border-radius:22px;
+    }
+
+    .header-logo{
+        width:210px !important;
+        max-height:120px;
+    }
+
+    .premium-banner{
+        padding:16px !important;
+    }
+
+    .premium-banner h2{
+        font-size:21px !important;
+    }
+
+    .premium-banner p{
+        font-size:13px !important;
+    }
+
+    .header-bottom h3{
+        font-size:18px;
+    }
+
+    .header-bottom p{
+        font-size:13px;
+    }
+
+    .card{
+        padding:18px !important;
+        border-radius:19px !important;
+    }
+
+    .summary-box{
+        padding:20px !important;
+    }
+
+    .summary-box h2{
+        font-size:27px !important;
+    }
+
+    .navbar{
+        gap:9px !important;
+    }
+
+}
+
+/* ---------- EXTRA SMALL PHONES ---------- */
+
+@media(max-width:380px){
+
+    .header-logo{
+        width:180px !important;
+    }
+
+    .card{
+        padding:15px !important;
+    }
+
+    .premium-banner h2{
+        font-size:19px !important;
+    }
+
+}
+
+/* ==========================================
+   ARTHAFLOW FINAL READABILITY FIX
+   LIGHT + DARK MODE
+   ========================================== */
+
+/* ---------- LIGHT MODE ---------- */
+
+body:not(.dark-mode) .top-header h1,
+body:not(.dark-mode) .top-header h2,
+body:not(.dark-mode) .top-header h3,
+body:not(.dark-mode) .top-header p,
+body:not(.dark-mode) .header-bottom,
+body:not(.dark-mode) #welcomeUser,
+body:not(.dark-mode) #dailyQuote {
+    color:#0F172A !important;
+}
+
+/* Header background */
+body:not(.dark-mode) .top-header {
+    background:linear-gradient(
+        135deg,
+        #FFFFFF,
+        #EEF4FF
+    ) !important;
+}
+
+/* Premium banner */
+body:not(.dark-mode) .premium-banner {
+    background:rgba(37,99,235,.08) !important;
+    border:1px solid rgba(37,99,235,.18) !important;
+}
+
+body:not(.dark-mode) .premium-banner h2 {
+    color:#0F172A !important;
+}
+
+body:not(.dark-mode) .premium-banner p {
+    color:#475569 !important;
+}
+
+body:not(.dark-mode) #welcomeUser {
+    color:#0F172A !important;
+    font-weight:800 !important;
+}
+
+body:not(.dark-mode) #dailyQuote {
+    color:#475569 !important;
+}
+
+
+/* ---------- DARK MODE ---------- */
+
+body.dark-mode .top-header h1,
+body.dark-mode .top-header h2,
+body.dark-mode .top-header h3,
+body.dark-mode .top-header p,
+body.dark-mode .header-bottom,
+body.dark-mode #welcomeUser,
+body.dark-mode #dailyQuote {
+    color:#F8FAFC !important;
+}
+
+body.dark-mode .premium-banner h2 {
+    color:#F8FAFC !important;
+}
+
+body.dark-mode .premium-banner p {
+    color:#CBD5E1 !important;
+}
+
+body.dark-mode #welcomeUser {
+    color:#FFFFFF !important;
+    font-weight:800 !important;
+}
+
+body.dark-mode #dailyQuote {
+    color:#CBD5E1 !important;
+}
+
+
+/* ---------- SUMMARY CARDS ---------- */
+
+/* Keep the colored cards readable in BOTH modes */
+.summary-box h2,
+.summary-box h3 {
+    color:#FFFFFF !important;
+}
+
+
+/* ---------- CARD TEXT ---------- */
+
+body:not(.dark-mode) .card h2 {
+    color:#0F172A !important;
+}
+
+body:not(.dark-mode) .card h3,
+body:not(.dark-mode) .card p {
+    color:#334155 !important;
+}
+
+body.dark-mode .card h2,
+body.dark-mode .card h3,
+body.dark-mode .card p {
+    color:#F8FAFC !important;
+}
+
+
+/* ---------- FOOTER ---------- */
+
+body:not(.dark-mode) .footer {
+    color:#0F172A !important;
+}
+
+body:not(.dark-mode) .footer p,
+body:not(.dark-mode) .footer span {
+    color:#334155 !important;
+}
+
+body.dark-mode .footer,
+body.dark-mode .footer p,
+body.dark-mode .footer span {
+    color:#F8FAFC !important;
+}
+
+
+/* =========================================================
+   ARTHAFLOW — PREMIUM VISUAL REFRESH
+   CSS-only layer | Existing HTML, IDs and JavaScript untouched
+   ========================================================= */
+
+:root{
+    --af-navy:#101d36;
+    --af-navy-2:#172b4d;
+    --af-blue:#2563eb;
+    --af-blue-dark:#1d4ed8;
+    --af-ink:#17243b;
+    --af-muted:#64748b;
+    --af-line:#e4eaf3;
+    --af-surface:#ffffff;
+    --af-page:#f3f6fb;
+    --af-green:#059669;
+    --af-red:#dc4545;
+    --af-gold:#d7a84b;
+    --af-radius:20px;
+    --af-shadow:0 10px 30px rgba(20,39,72,.075);
+}
+
+html{
+    scroll-behavior:smooth;
+    -webkit-text-size-adjust:100%;
+}
+
+body{
+    background:
+        radial-gradient(ellipse at 8% 0%,rgba(37,99,235,.07),transparent 32%),
+        var(--af-page);
+    color:var(--af-ink);
+    padding:clamp(10px,2.2vw,26px);
+    line-height:1.55;
+    min-height:100vh;
+    font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
+}
+
+/* Main header */
+.top-header{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    padding:clamp(22px,4vw,42px);
+    margin:0 auto 22px;
+    border-radius:26px;
+    background:
+        radial-gradient(circle at 88% 12%,rgba(75,132,255,.28),transparent 28%),
+        radial-gradient(circle at 8% 100%,rgba(215,168,75,.13),transparent 30%),
+        linear-gradient(125deg,#0d1930 0%,#14294b 55%,#1c3764 100%) !important;
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 18px 45px rgba(13,25,48,.18);
+}
+
+.top-header::before,
+.top-header::after{
+    pointer-events:none;
+}
+
+.top-header h1,
+.top-header h2,
+.top-header h3,
+.top-header p,
+.header-bottom,
+#welcomeUser,
+#dailyQuote{
+    color:#f8fbff !important;
+}
+
+.header-brand{
+    margin-bottom:14px;
+}
+
+.header-logo{
+    width:clamp(170px,24vw,250px) !important;
+    max-width:90% !important;
+    max-height:115px;
+    filter:drop-shadow(0 7px 16px rgba(0,0,0,.22));
+}
+
+.premium-banner{
+    max-width:760px;
+    margin:16px auto 0;
+    padding:17px 20px;
+    border-radius:18px;
+    background:rgba(255,255,255,.09) !important;
+    border:1px solid rgba(255,255,255,.16) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+}
+
+.premium-banner h2{
+    color:#fff !important;
+    letter-spacing:.2px;
+}
+
+.premium-banner p{
+    color:#dbe7fa !important;
+}
+
+.header-bottom{
+    margin-top:16px;
+}
+
+.header-bottom p{
+    margin-bottom:0;
+}
+
+/* Navigation */
+.navbar{
+    position:relative;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:10px;
+    margin:0 auto 24px;
+    border:1px solid var(--af-line);
+    border-radius:18px;
+    background:rgba(255,255,255,.88);
+    box-shadow:0 5px 18px rgba(20,39,72,.045);
+}
+
+.navbar a,
+.navbar #themeBtn,
+#themeBtn{
+    display:inline-flex;
+    width:auto;
+    align-items:center;
+    justify-content:center;
+    min-height:42px;
+    padding:10px 16px;
+    margin:0;
+    border:1px solid transparent;
+    border-radius:12px;
+    background:transparent !important;
+    color:#34445f !important;
+    box-shadow:none;
+    font-size:14px;
+    font-weight:700;
+    text-decoration:none;
+    transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+
+.navbar a:hover,
+#themeBtn:hover{
+    background:#eaf1ff !important;
+    color:var(--af-blue) !important;
+    border-color:#dce7ff;
+    transform:translateY(-1px);
+}
+
+/* Page headings */
+body > h1,
+body > h2{
+    color:var(--af-ink);
+    letter-spacing:-.45px;
+}
+
+body > h1{
+    font-size:clamp(25px,4vw,34px);
+    margin:12px 0 5px;
+}
+
+body > p{
+    color:var(--af-muted);
+    margin:0 0 20px;
+}
+
+/* Cards and panels */
+.card,
+.dashboard-card,
+.profile-card,
+.summary-card,
+.stat-card,
+.settings-card,
+.report-card{
+    position:relative;
+    border:1px solid var(--af-line) !important;
+    border-radius:var(--af-radius) !important;
+    background:var(--af-surface) !important;
+    color:var(--af-ink) !important;
+    box-shadow:var(--af-shadow);
+    padding:clamp(17px,2.4vw,25px);
+    margin:16px 0;
+    transition:box-shadow .22s ease,border-color .22s ease,transform .22s ease;
+}
+
+.card:hover,
+.dashboard-card:hover,
+.profile-card:hover,
+.summary-card:hover,
+.stat-card:hover,
+.settings-card:hover,
+.report-card:hover{
+    border-color:#d5e1f4 !important;
+    box-shadow:0 15px 36px rgba(20,39,72,.10);
+    transform:translateY(-2px);
+}
+
+.card h2,
+.dashboard-card h2,
+.profile-card h2,
+.summary-card h2,
+.stat-card h2,
+.settings-card h2,
+.report-card h2{
+    color:var(--af-ink) !important;
+    font-size:clamp(17px,2vw,21px);
+    line-height:1.35;
+    margin:0 0 14px;
+    letter-spacing:-.2px;
+}
+
+.card h3,
+.card h4{
+    color:#34445f !important;
+}
+
+.card p,
+.dashboard-card p,
+.profile-card p,
+.summary-card p,
+.stat-card p,
+.settings-card p,
+.report-card p{
+    color:#596981 !important;
+    line-height:1.6;
+}
+
+/* Dashboard layout */
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;
+    gap:16px;
+}
+
+.dashboard-grid > .card{
+    min-width:0;
+    margin:0;
+}
+
+.dashboard-grid > .card:first-child{
+    grid-column:1/-1;
+}
+
+/* Summary/metric cards retain their original color identity */
+.summary-box{
+    border-radius:18px;
+    box-shadow:0 9px 22px rgba(15,23,42,.12);
+    border:1px solid rgba(255,255,255,.15);
+}
+
+.summary-box h2,
+.summary-box h3{
+    color:#fff !important;
+}
+
+/* Forms */
+label{
+    display:inline-block;
+    margin:8px 0 5px;
+    color:#34445f;
+    font-size:13px;
+    font-weight:700;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    min-height:46px;
+    padding:11px 13px;
+    margin:6px 0 12px;
+    border:1px solid #dbe3ef;
+    border-radius:12px;
+    background:#fbfcff;
+    color:#17243b;
+    font:inherit;
+    font-size:15px;
+    outline:none;
+    box-shadow:inset 0 1px 2px rgba(20,39,72,.025);
+    transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+
+textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#78a5ff;
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(37,99,235,.11);
+}
+
+input::placeholder,
+textarea::placeholder{
+    color:#9aa8bb;
+}
+
+input[type="checkbox"],
+input[type="radio"]{
+    width:auto;
+    min-height:0;
+    margin-right:7px;
+    accent-color:var(--af-blue);
+}
+
+input[type="file"]{
+    padding:9px;
+    background:#fff;
+}
+
+/* Buttons */
+button{
+    min-height:44px;
+    padding:11px 17px;
+    border:1px solid transparent;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--af-blue),var(--af-blue-dark));
+    color:#fff;
+    font:inherit;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:.1px;
+    box-shadow:0 5px 13px rgba(37,99,235,.16);
+    transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+
+button:hover{
+    filter:brightness(1.04);
+    box-shadow:0 8px 18px rgba(37,99,235,.22);
+    transform:translateY(-1px);
+}
+
+button:active{
+    transform:translateY(0);
+}
+
+button:disabled{
+    opacity:.55;
+    cursor:not-allowed;
+    box-shadow:none;
+}
+
+.card button{
+    min-height:43px;
+    border-radius:11px;
+}
+
+/* Tables */
+table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    overflow:hidden;
+    border:1px solid var(--af-line);
+    border-radius:14px;
+    background:#fff;
+}
+
+table th{
+    padding:12px 13px;
+    background:#edf3fc;
+    color:#263b5b;
+    font-size:12px;
+    font-weight:800;
+    text-align:left;
+    border-bottom:1px solid var(--af-line);
+}
+
+table td{
+    padding:11px 13px;
+    color:#42536d;
+    font-size:13px;
+    border-bottom:1px solid #edf1f7;
+}
+
+table tr:last-child td{
+    border-bottom:0;
+}
+
+table tr:hover td{
+    background:#f8faff;
+}
+
+/* Links, separators, charts, notices */
+a{
+    transition:color .18s ease;
+}
+
+hr{
+    border:0;
+    border-top:1px solid var(--af-line);
+    margin:18px 0;
+}
+
+canvas{
+    max-width:100%;
+}
+
+.notification,
+#notification,
+#notificationBox{
+    border-radius:12px;
+}
+
+.footer{
+    border-radius:18px;
+    margin-top:24px;
+    padding:22px;
+}
+
+/* Dark mode */
+body.dark-mode{
+    background:
+        radial-gradient(ellipse at 8% 0%,rgba(37,99,235,.12),transparent 34%),
+        #080f1d !important;
+    color:#e7eefb !important;
+}
+
+body.dark-mode .navbar{
+    background:#101b2e;
+    border-color:#263750;
+    box-shadow:0 8px 25px rgba(0,0,0,.18);
+}
+
+body.dark-mode .navbar a,
+body.dark-mode #themeBtn{
+    color:#d5e2f7 !important;
+}
+
+body.dark-mode .navbar a:hover,
+body.dark-mode #themeBtn:hover{
+    background:#1b3155 !important;
+    color:#93b8ff !important;
+    border-color:#294775;
+}
+
+body.dark-mode .card,
+body.dark-mode .dashboard-card,
+body.dark-mode .profile-card,
+body.dark-mode .summary-card,
+body.dark-mode .stat-card,
+body.dark-mode .settings-card,
+body.dark-mode .report-card{
+    background:#111d30 !important;
+    color:#e7eefb !important;
+    border-color:#263750 !important;
+    box-shadow:0 12px 32px rgba(0,0,0,.22);
+}
+
+body.dark-mode .card h2,
+body.dark-mode .card h3,
+body.dark-mode .card h4,
+body.dark-mode .dashboard-card h2,
+body.dark-mode .profile-card h2,
+body.dark-mode .summary-card h2,
+body.dark-mode .stat-card h2,
+body.dark-mode .settings-card h2,
+body.dark-mode .report-card h2{
+    color:#f1f6ff !important;
+}
+
+body.dark-mode .card p,
+body.dark-mode .dashboard-card p,
+body.dark-mode .profile-card p,
+body.dark-mode .summary-card p,
+body.dark-mode .stat-card p,
+body.dark-mode .settings-card p,
+body.dark-mode .report-card p{
+    color:#bdcbe0 !important;
+}
+
+body.dark-mode label{
+    color:#d2def0;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea{
+    background:#0b1526 !important;
+    color:#eef4ff !important;
+    border-color:#344761 !important;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder{
+    color:#8092ad !important;
+}
+
+body.dark-mode input:focus,
+body.dark-mode select:focus,
+body.dark-mode textarea:focus{
+    border-color:#5b91f5 !important;
+    box-shadow:0 0 0 4px rgba(59,130,246,.16);
+}
+
+body.dark-mode table{
+    background:#111d30;
+    border-color:#2a3a52;
+}
+
+body.dark-mode table th{
+    background:#1a2a43;
+    color:#e6efff;
+    border-color:#2a3a52;
+}
+
+body.dark-mode table td{
+    color:#c7d4e8;
+    border-color:#263750;
+}
+
+body.dark-mode table tr:hover td{
+    background:#17263d;
+}
+
+body.dark-mode hr{
+    border-color:#2a3a52;
+}
+
+body.dark-mode > h1,
+body.dark-mode > h2{
+    color:#f1f6ff;
+}
+
+body.dark-mode > p{
+    color:#aebed5;
+}
+
+body.dark-mode .top-header{
+    background:
+        radial-gradient(circle at 88% 12%,rgba(75,132,255,.2),transparent 28%),
+        linear-gradient(125deg,#07101f 0%,#10213d 60%,#172c50 100%) !important;
+}
+
+/* Auth/PIN screens retain their dedicated layouts */
+.pin-page .pin-card{
+    border-radius:22px;
+}
+
+.login-page .login-card{
+    border-radius:24px;
+}
+
+/* Responsive refinements */
+@media(max-width:768px){
+    body{
+        padding:10px !important;
+    }
+
+    .top-header{
+        padding:22px 15px !important;
+        border-radius:21px;
+        margin-bottom:15px;
+    }
+
+    .header-logo{
+        width:clamp(150px,55vw,205px) !important;
+        max-height:105px;
+    }
+
+    .premium-banner{
+        padding:14px !important;
+        margin-top:12px;
+    }
+
+    .premium-banner h2{
+        font-size:19px !important;
+    }
+
+    .premium-banner p{
+        font-size:12px !important;
+    }
+
+    .navbar{
+        justify-content:flex-start;
+        flex-wrap:nowrap;
+        overflow-x:auto;
+        scrollbar-width:thin;
+        padding:8px;
+        gap:6px !important;
+        border-radius:14px;
+        margin-bottom:17px;
+    }
+
+    .navbar a,
+    .navbar #themeBtn,
+    #themeBtn{
+        flex:0 0 auto;
+        min-height:40px;
+        padding:9px 12px;
+        font-size:12px;
+        white-space:nowrap;
+    }
+
+    .dashboard-grid{
+        grid-template-columns:1fr;
+        gap:12px;
+    }
+
+    .dashboard-grid > .card:first-child{
+        grid-column:auto;
+    }
+
+    .card,
+    .dashboard-card,
+    .profile-card,
+    .summary-card,
+    .stat-card,
+    .settings-card,
+    .report-card{
+        padding:17px !important;
+        margin:12px 0;
+        border-radius:17px !important;
+    }
+
+    .dashboard-grid > .card{
+        margin:0;
+    }
+
+    table{
+        display:block;
+        overflow-x:auto;
+        white-space:nowrap;
+        -webkit-overflow-scrolling:touch;
+    }
+
+    button{
+        min-height:43px;
+    }
+}
+
+@media(max-width:380px){
+    body{
+        padding:8px !important;
+    }
+
+    .top-header{
+        padding:18px 12px !important;
+    }
+
+    .card,
+    .dashboard-card,
+    .profile-card,
+    .summary-card,
+    .stat-card,
+    .settings-card,
+    .report-card{
+        padding:14px !important;
+    }
+
+    .premium-banner h2{
+        font-size:17px !important;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,
+    *::before,
+    *::after{
+        scroll-behavior:auto !important;
+        transition:none !important;
+        animation:none !important;
+    }
+}
