@@ -125,6 +125,70 @@
     </p>
 </section>
 
+    
+<!-- STEP 3: STUDENT HISTORY -->
+
+<section class="panel history-panel">
+
+    <div class="section-heading">
+        <div>
+            <h3>Student History</h3>
+            <p>View complete student, fee and payment records.</p>
+        </div>
+    </div>
+
+    <div class="history-selector">
+        <label>Select Student</label>
+        <select id="historyStudent">
+            <option value="">Select Student</option>
+        </select>
+
+        <label>History Filter</label>
+        <select id="historyFilter">
+            <option value="All">All History</option>
+            <option value="Profile">Profile History</option>
+            <option value="Fee">Fee History</option>
+            <option value="Payment">Payment History</option>
+            <option value="Monthly">Monthly Fee</option>
+            <option value="Yearly">Yearly Fee</option>
+            <option value="Class">Class History</option>
+        </select>
+    </div>
+
+    <div id="studentHistorySummary" class="history-summary hidden">
+        <div>
+            <span>Total Fees</span>
+            <strong id="historyTotalFee">₹0</strong>
+        </div>
+        <div>
+            <span>Received</span>
+            <strong id="historyReceived">₹0</strong>
+        </div>
+        <div>
+            <span>Remaining</span>
+            <strong id="historyRemaining">₹0</strong>
+        </div>
+        <div>
+            <span>Advance</span>
+            <strong id="historyAdvance">₹0</strong>
+        </div>
+    </div>
+
+    <div id="historyStudentProfile" class="history-profile"></div>
+
+    <h4 id="historyHeading" class="history-heading">
+        Student Timeline
+    </h4>
+
+    <div id="studentHistoryList" class="history-timeline"></div>
+
+    <p id="historyEmptyMessage" class="empty-message">
+        Select a student to view their history.
+    </p>
+
+</section>
+
+
 <!-- Create Fee Due Modal -->
 <div class="modal" id="feeDueModal">
     <div class="modal-box">
