@@ -330,3 +330,112 @@ label {
         padding: 16px;
     }
 }
+
+.fee-panel {
+    margin-top: 20px;
+}
+
+.fee-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.fee-summary-card {
+    background: #f5f7fc;
+    padding: 14px;
+    border-radius: 10px;
+}
+
+.fee-summary-card span {
+    display: block;
+    font-size: 12px;
+    color: #667085;
+}
+
+.fee-summary-card strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 20px;
+    color: #1e3a8a;
+    overflow-wrap: anywhere;
+}
+
+.fee-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 15px;
+}
+
+.fee-record-list {
+    display: grid;
+    gap: 11px;
+}
+
+.fee-record {
+    border: 1px solid #e3e8f1;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.fee-record h4 {
+    margin: 0 0 7px;
+}
+
+.fee-record p {
+    color: #667085;
+    font-size: 13px;
+    margin: 5px 0;
+    line-height: 1.5;
+}
+
+.fee-record .fee-balance {
+    color: #1e3a8a;
+    font-weight: bold;
+}
+
+.fee-record .paid-status {
+    color: #16834b;
+    font-weight: bold;
+}
+
+.fee-record .pending-status {
+    color: #b54708;
+    font-weight: bold;
+}
+
+.payment-balance-info {
+    background: #f1f5fb;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #344054;
+}
+
+.form-note {
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.history-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+@media (max-width: 650px) {
+    .fee-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .fee-summary-card strong {
+        font-size: 18px;
+    }
+}
