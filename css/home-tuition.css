@@ -693,3 +693,103 @@ label {
         grid-template-columns: 1fr;
     }
 }
+
+/* =====================================
+   STEP 5 - REPORTS
+===================================== */
+
+.reports-panel {
+    margin-top: 20px;
+}
+
+.report-filters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.report-filters > div {
+    min-width: 0;
+}
+
+.report-filters label {
+    margin-top: 0;
+}
+
+.report-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin: 18px 0;
+}
+
+.report-output {
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.report-summary-card {
+    background: #f3f6fc;
+    padding: 13px;
+    border-radius: 9px;
+}
+
+.report-summary-card span {
+    display: block;
+    color: #667085;
+    font-size: 12px;
+}
+
+.report-summary-card strong {
+    display: block;
+    margin-top: 8px;
+    color: #1e3a8a;
+    overflow-wrap: anywhere;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.report-table th,
+.report-table td {
+    border: 1px solid #e1e6ef;
+    padding: 10px;
+    text-align: left;
+}
+
+.report-table th {
+    background: #eef2f9;
+    color: #1e3a8a;
+}
+
+.report-heading {
+    margin: 18px 0 8px;
+}
+
+.report-note {
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+    .report-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .report-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
