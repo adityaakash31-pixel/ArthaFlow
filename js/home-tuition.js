@@ -25,9 +25,9 @@ function loadStudents() {
 
     renderStudents();
     updateDashboard();
-   renderFeeManagement();
-   renderStudentHistory();
+   
 }
+
 
 function saveStudents() {
     localStorage.setItem(
@@ -37,7 +37,11 @@ function saveStudents() {
 
     renderStudents();
     updateDashboard();
+    renderFeeManagement();
+    renderStudentHistory();
+    renderMainDashboard();
 }
+
 
 function showMessage(message) {
     const box = $("appMessage");
@@ -1305,6 +1309,237 @@ $("historyFilter").addEventListener(
 
 
 /* =====================================
+   STEP 4 - MAIN DASHBOARD
+===================================== */
+
+function renderMainDashboard() {
+
+    if (!$("dashTotalFees")) return;
+
+    const students = homeTuitionStudents.filter(
+        student => student.status !== "Deleted"
+    );
+
+    const now = new Date();
+
+    const currentMonth =
+        now.getFullYear() + "-" +
+        String(now.getMonth() + 1).padStart(2, "0");
+
+    const currentYear = String(now.getFullYear());
+
+    $("dashboardDate").textContent =
+        now.toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        });
+
+    let totalFees = 0;
+    let totalReceived = 0;
+    let totalRemaining = 0;
+    let totalAdvance = 0;
+
+    let monthCollection = 0;
+    let yearCollection = 0;
+
+    let pendingRecords = 0;
+    const pendingStudents = new Set();
+
+    const typeTotals = {
+        Monthly: { total: 0, received: 0, remaining: 0 },
+        Yearly: { total: 0, received: 0, remaining: 0 },
+        "Per Class": { total: 0, received: 0, remaining: 0 }
+    };
+
+    const recentPayments = [];
+    const pendingList = [];
+
+    students.forEach(student => {
+
+        ensureFeeData(student);
+
+        const totals = getStudentFeeTotals(student);
+
+        totalFees += totals.total;
+        totalReceived += totals.received;
+        totalRemaining += totals.remaining;
+        totalAdvance += totals.advance;
+
+        /* Fee Type Calculation */
+
+        student.feeDues.forEach(due => {
+
+            const type = typeTotals[due.feeType];
+
+            if (!type) return;
+
+            const paid = getDuePaid(student, due.id);
+            const remaining = getDueRemaining(student, due);
+
+            type.total += Number(due.amount || 0);
+            type.received += paid;
+            type.remaining += remaining;
+
+            if (remaining > 0) {
+                pendingRecords++;
+
+                pendingStudents.add(String(student.id));
+
+                pendingList.push({
+                    studentName: student.name,
+                    className: student.className,
+                    period: due.period,
+                    dueDate: due.dueDate,
+                    remaining,
+                    feeType: due.feeType
+                });
+            }
+        });
+
+        /* Payment Collection */
+
+        student.payments.forEach(payment => {
+
+            const paymentDate = String(
+                payment.paymentDate || ""
+            );
+
+            if (paymentDate.slice(0, 7) === currentMonth) {
+                monthCollection += Number(payment.amount || 0);
+            }
+
+            if (paymentDate.slice(0, 4) === currentYear) {
+                yearCollection += Number(payment.amount || 0);
+            }
+
+            recentPayments.push({
+                studentName: student.name,
+                className: student.className,
+                amount: Number(payment.amount || 0),
+                date: payment.paymentDate,
+                mode: payment.paymentMode || "Other"
+            });
+        });
+    });
+
+    /* Main Summary */
+
+    $("dashTotalFees").textContent = money(totalFees);
+    $("dashReceived").textContent = money(totalReceived);
+    $("dashRemaining").textContent = money(totalRemaining);
+    $("dashAdvance").textContent = money(totalAdvance);
+
+    $("dashMonthCollection").textContent =
+        money(monthCollection);
+
+    $("dashYearCollection").textContent =
+        money(yearCollection);
+
+    $("dashPendingRecords").textContent =
+        pendingRecords;
+
+    $("dashPendingStudents").textContent =
+        pendingStudents.size;
+
+    /* Fee Type Summary */
+
+    $("dashMonthlyTotal").textContent =
+        money(typeTotals.Monthly.total);
+
+    $("dashMonthlyReceived").textContent =
+        money(typeTotals.Monthly.received);
+
+    $("dashMonthlyRemaining").textContent =
+        money(typeTotals.Monthly.remaining);
+
+    $("dashYearlyTotal").textContent =
+        money(typeTotals.Yearly.total);
+
+    $("dashYearlyReceived").textContent =
+        money(typeTotals.Yearly.received);
+
+    $("dashYearlyRemaining").textContent =
+        money(typeTotals.Yearly.remaining);
+
+    $("dashClassTotal").textContent =
+        money(typeTotals["Per Class"].total);
+
+    $("dashClassReceived").textContent =
+        money(typeTotals["Per Class"].received);
+
+    $("dashClassRemaining").textContent =
+        money(typeTotals["Per Class"].remaining);
+
+    /* Recent Payments */
+
+    recentPayments.sort((a, b) =>
+        String(b.date || "").localeCompare(String(a.date || ""))
+    );
+
+    const recentBox = $("dashboardRecentPayments");
+
+    recentBox.innerHTML = "";
+
+    if (!recentPayments.length) {
+        recentBox.innerHTML =
+            '<p class="dashboard-empty">No payments received yet.</p>';
+    } else {
+        recentPayments.slice(0, 8).forEach(payment => {
+
+            const item = document.createElement("div");
+
+            item.className = "dashboard-list-item";
+
+            item.innerHTML = `
+                <strong>${escapeHTML(payment.studentName)}</strong><br>
+                ${money(payment.amount)} ·
+                ${escapeHTML(payment.mode)}<br>
+                <span>${formatHistoryDate(payment.date)}</span>
+            `;
+
+            recentBox.appendChild(item);
+        });
+    }
+
+    /* Pending Fee Records */
+
+    pendingList.sort((a, b) =>
+        String(a.dueDate || "").localeCompare(
+            String(b.dueDate || "")
+        )
+    );
+
+    const pendingBox = $("dashboardPendingList");
+
+    pendingBox.innerHTML = "";
+
+    if (!pendingList.length) {
+        pendingBox.innerHTML =
+            '<p class="dashboard-empty">No pending fee records.</p>';
+    } else {
+        pendingList.slice(0, 8).forEach(record => {
+
+            const item = document.createElement("div");
+
+            item.className = "dashboard-list-item";
+
+            item.innerHTML = `
+                <strong>${escapeHTML(record.studentName)}</strong><br>
+                ${escapeHTML(record.className)} ·
+                ${escapeHTML(record.period)}<br>
+                Remaining: <strong>${money(record.remaining)}</strong><br>
+                Due Date: ${formatHistoryDate(record.dueDate)}
+            `;
+
+            pendingBox.appendChild(item);
+        });
+    }
+}
+
+
+
+/* =====================================
    INITIALIZE
 ===================================== */
 
@@ -1313,4 +1548,6 @@ updateStatusFields();
 loadStudents();
 renderFeeManagement();
 renderStudentHistory();
+renderMainDashboard();
+
 
