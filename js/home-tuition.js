@@ -1938,6 +1938,411 @@ $("printReportBtn").addEventListener(
     printHomeTuitionReport
 );
 
+/* =====================================
+   STEP 6 - ADDITIONAL FEATURES
+===================================== */
+
+
+/* ---------- DATA BACKUP ---------- */
+
+function downloadHomeTuitionBackup() {
+
+  const backupData = {
+    app: "ArthaFlow Home Tuition Manager",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    students: homeTuitionStudents
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(backupData, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download =
+    "ArthaFlow-Home-Tuition-Backup-" +
+    new Date().toISOString().slice(0, 10) +
+    ".json";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+
+  showMessage("Backup downloaded successfully.");
+}
+
+
+/* ---------- RESTORE BACKUP ---------- */
+
+function restoreHomeTuitionBackup() {
+
+  const fileInput = $("restoreBackupFile");
+  const file = fileInput.files[0];
+
+  if (!file) {
+    showMessage("Please select a backup file first.");
+    return;
+  }
+
+  if (!confirm(
+    "Restore records from this backup? Existing records with matching IDs may be updated. Other records will be kept."
+  )) {
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+
+    try {
+
+      const backup = JSON.parse(event.target.result);
+
+      if (
+        !backup ||
+        !Array.isArray(backup.students) ||
+        backup.app !== "ArthaFlow Home Tuition Manager"
+      ) {
+        showMessage("Invalid Home Tuition backup file.");
+        return;
+      }
+
+      const validStudents = backup.students.filter(student =>
+        student &&
+        student.id !== undefined &&
+        student.id !== null &&
+        String(student.id).trim() !== ""
+      );
+
+      if (validStudents.length !== backup.students.length) {
+        showMessage("Backup contains invalid student records. Restore cancelled.");
+        return;
+      }
+
+      const mergedStudents = new Map();
+
+      homeTuitionStudents.forEach(student => {
+        mergedStudents.set(String(student.id), student);
+      });
+
+      validStudents.forEach(student => {
+        mergedStudents.set(String(student.id), student);
+      });
+
+      homeTuitionStudents = Array.from(mergedStudents.values());
+
+      saveStudents();
+
+      fileInput.value = "";
+
+      showMessage(
+        validStudents.length + " backup records restored successfully."
+      );
+
+    } catch (error) {
+
+      showMessage("Could not read this backup file.");
+
+    }
+  };
+
+  reader.onerror = function() {
+    showMessage("Error reading backup file.");
+  };
+
+  reader.readAsText(file);
+}
+
+
+/* ---------- CSV EXPORT ---------- */
+
+function homeTuitionCSVValue(value) {
+
+  if (value === undefined || value === null) {
+    value = "";
+  }
+
+  if (typeof value === "object") {
+    value = JSON.stringify(value);
+  }
+
+  return '"' + String(value).replace(/"/g, '""') + '"';
+}
+
+
+function exportHomeTuitionCSV() {
+
+  const rows = [];
+
+  rows.push([
+    "Record Type",
+    "Student ID",
+    "Student Name",
+    "Mobile",
+    "Class",
+    "Subject",
+    "Student Status",
+    "Fee Type",
+    "Period",
+    "Due Date",
+    "Fee Amount",
+    "Payment Date",
+    "Payment Amount",
+    "Payment Mode",
+    "Remarks",
+    "Advance Amount",
+    "Payment Allocations"
+  ]);
+
+  homeTuitionStudents.forEach(student => {
+
+    const base = [
+      student.id,
+      student.name || "",
+      student.mobile || "",
+      student.className || "",
+      student.subject || "",
+      student.status || ""
+    ];
+
+    const dues = Array.isArray(student.feeDues)
+      ? student.feeDues
+      : [];
+
+    const payments = Array.isArray(student.payments)
+      ? student.payments
+      : [];
+
+    if (dues.length === 0 && payments.length === 0) {
+  rows.push([
+    "Student",
+    ...base,
+    "", "", "", "", "", "", "", "", "", ""
+  ]);
+}
+
+dues.forEach(due => {
+  rows.push([
+    "Fee Due",
+    ...base,
+    due.feeType || "",
+    due.period || "",
+    due.dueDate || "",
+    Number(due.amount || 0),
+    "", "", "", "", "", ""
+  ]);
+});
+
+    payments.forEach(payment => {
+
+      rows.push([
+        "Payment",
+        ...base,
+        "", "",
+        "",
+        "",
+        payment.paymentDate || "",
+        Number(payment.amount || 0),
+        payment.paymentMode || "",
+        payment.remarks || "",
+        Number(payment.advanceAmount || 0),
+        payment.allocations || []
+      ]);
+
+    });
+
+  });
+
+  const csv = "\uFEFF" + rows.map(row =>
+    row.map(homeTuitionCSVValue).join(",")
+  ).join("\n");
+
+  const blob = new Blob(
+    [csv],
+    { type: "text/csv;charset=utf-8;" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download =
+    "ArthaFlow-Home-Tuition-Data-" +
+    new Date().toISOString().slice(0, 10) +
+    ".csv";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+
+  showMessage("CSV data exported successfully.");
+}
+
+
+/* ---------- DUPLICATE STUDENT CHECK ---------- */
+
+function checkDuplicateHomeTuitionStudent() {
+
+  const nameInput = $("studentName");
+  const classInput = $("className");
+  const mobileInput = $("mobile");
+  const idInput = $("studentId");
+
+  if (!nameInput || !classInput) {
+    return false;
+  }
+
+  const name = nameInput.value.trim().toLowerCase();
+  const className = classInput.value.trim().toLowerCase();
+
+  const mobile = mobileInput
+    ? mobileInput.value.trim().replace(/\s+/g, "")
+    : "";
+
+  const currentId = idInput ? String(idInput.value) : "";
+
+  if (!name || !className) {
+    return false;
+  }
+
+  return homeTuitionStudents.some(student => {
+
+    if (String(student.id) === currentId && currentId !== "") {
+      return false;
+    }
+
+    const existingName =
+      String(student.name || "").trim().toLowerCase();
+
+    const existingClass =
+      String(student.className || "").trim().toLowerCase();
+
+    const existingMobile =
+      String(student.mobile || "").trim().replace(/\s+/g, "");
+
+    if (
+      existingName === name &&
+      existingClass === className
+    ) {
+      if (!mobile || !existingMobile) {
+        return true;
+      }
+
+      return mobile === existingMobile;
+    }
+
+    return false;
+
+  });
+}
+
+
+/* ---------- STUDENT FORM VALIDATION ---------- */
+
+function validateHomeTuitionStudentForm(event) {
+
+  const nameInput = $("studentName");
+  const classInput = $("className");
+  const feeInput = $("feeAmount");
+  const mobileInput = $("mobile");
+
+  if (!nameInput || !classInput) {
+    return;
+  }
+
+  const name = nameInput.value.trim();
+  const className = classInput.value.trim();
+
+  if (!name) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    showMessage("Please enter student name.");
+    nameInput.focus();
+    return;
+  }
+
+  if (!className) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    showMessage("Please enter student class.");
+    classInput.focus();
+    return;
+  }
+
+  if (mobileInput && mobileInput.value.trim()) {
+
+    const mobile = mobileInput.value.trim().replace(/\s+/g, "");
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      showMessage("Please enter a valid 10-digit mobile number.");
+      mobileInput.focus();
+      return;
+    }
+  }
+
+  if (feeInput && feeInput.value.trim() !== "") {
+
+    const amount = Number(feeInput.value);
+
+    if (!Number.isFinite(amount) || amount < 0) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      showMessage("Please enter a valid fee amount.");
+      feeInput.focus();
+      return;
+    }
+  }
+
+  if (checkDuplicateHomeTuitionStudent()) {
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    showMessage(
+      "A student with the same name and class already exists."
+    );
+
+    nameInput.focus();
+  }
+}
+
+
+/* ---------- ADDITIONAL FEATURES EVENTS ---------- */
+
+$("backupDataBtn").addEventListener(
+  "click",
+  downloadHomeTuitionBackup
+);
+
+$("restoreBackupBtn").addEventListener(
+  "click",
+  restoreHomeTuitionBackup
+);
+
+$("exportDataBtn").addEventListener(
+  "click",
+  exportHomeTuitionCSV
+);
+
+if ($("studentForm")) {
+
+  $("studentForm").addEventListener(
+    "submit",
+    validateHomeTuitionStudentForm,
+    true
+  );
+
+}
 
 /* =====================================
    INITIALIZE
